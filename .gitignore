@@ -11,3 +11,12 @@ yarn-error.log*
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Yerel çalışma dosyaları (repoya girmez)
+.claude/
+.playwright-mcp/
+anlatilar/
+component-cekme-kit/
+component-design-kit/
+menu_tasarimi/
+*.pdf

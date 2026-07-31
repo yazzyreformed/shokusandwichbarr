@@ -1,0 +1,81 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   SHOKU — MARKA FONTLARI
+
+   Marka kimliği kılavuzundaki üç font:
+
+     1. Cy Grotesk / GRAND            → başlıklar, logo, display
+     2. ITC Avant Garde Gothic Pro    → gövde metni
+     3. Covered By Your Grace         → el yazısı vurgular
+
+   (1) ve (2) TİCARİ font — ücretsiz bir CDN'den servis edilemez, webfont
+   lisansı gerekir. (3) Google Fonts'ta serbest, index.html'den yükleniyor.
+
+   Lisans gelene kadar tailwind.config.js'teki font stack'lerinde ücretsiz
+   muadiller yedek olarak duruyor:
+
+     Cy Grotesk Grand          → Archivo Black
+     ITC Avant Garde Gothic Pro → Poppins
+
+   ── GERÇEK FONTLARA GEÇİŞ ───────────────────────────────────────────────
+   Font stack'lerinde gerçek font adları ZATEN İLK SIRADA. Yani tek yapman
+   gereken: .woff2 dosyalarını public/fonts/ altına koyup aşağıdaki ilgili
+   @font-face bloğunun yorumunu kaldırmak. Başka hiçbir dosyaya dokunmana
+   gerek yok — tüm site anında gerçek fonta geçer.
+
+   ITC Avant Garde için alternatif yol: font Adobe Fonts'ta mevcut. Adobe CC
+   aboneliği varsa oradan "web project" oluşturup verilen <link> etiketini
+   index.html'e eklemek yeterli — aşağıdaki bloğa gerek kalmaz.
+   ───────────────────────────────────────────────────────────────────────── */
+
+
+/* ── 1. Cy Grotesk Grand ──────────────────────────────────────────────────
+@font-face {
+  font-family: 'Cy Grotesk Grand';
+  src: url('/fonts/CyGroteskGrand.woff2') format('woff2'),
+       url('/fonts/CyGroteskGrand.woff')  format('woff');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+──────────────────────────────────────────────────────────────────────────── */
+
+
+/* ── 2. ITC Avant Garde Gothic Pro ────────────────────────────────────────
+   Ağırlık başına bir blok. Kılavuzda Extra Light / Book / Medium / Bold
+   kullanılmış; elindeki dosyalara göre azalt-çoğalt.
+
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Pro';
+  src: url('/fonts/ITCAvantGardeGothicPro-XLt.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Pro';
+  src: url('/fonts/ITCAvantGardeGothicPro-Bk.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Pro';
+  src: url('/fonts/ITCAvantGardeGothicPro-Md.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ITC Avant Garde Gothic Pro';
+  src: url('/fonts/ITCAvantGardeGothicPro-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+──────────────────────────────────────────────────────────────────────────── */
+
+
+/* ── 3. Covered By Your Grace ─────────────────────────────────────────────
+   Google Fonts'tan yükleniyor (index.html). Kendi dosyanı kullanmak
+   istersen buraya bir @font-face ekleyip index.html'deki linki kaldır.
+──────────────────────────────────────────────────────────────────────────── */

@@ -1,4 +1,4 @@
-import { StrictMode, useState, useEffect } from 'react'
+import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import './index.css'
@@ -6,7 +6,9 @@ import App from './App'
 import MenuSayfasi from './pages/MenuSayfasi'
 import Iletisim from './pages/Iletisim'
 import Hakkimizda from './pages/Hakkimizda'
-import Loader from './components/Loader'
+/* Sunum sayfası — sitenin parçası değil, navigasyonda yok.
+   Anasayfadaki OneCikanlar bölümüne alternatif gösterimi. */
+import KategoriAlternatif from './pages/KategoriAlternatif'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -17,20 +19,18 @@ function ScrollToTop() {
 }
 
 function Root() {
-  const [loaded, setLoaded] = useState(false)
-
   return (
     <>
       <ScrollToTop />
-
-      {/* Sadece ilk yüklemede loader */}
-      {!loaded && <Loader onDone={() => setLoaded(true)} />}
 
       <Routes>
         <Route path="/"           element={<App />} />
         <Route path="/menu"       element={<MenuSayfasi />} />
         <Route path="/iletisim"   element={<Iletisim />} />
         <Route path="/hakkimizda" element={<Hakkimizda />} />
+
+        {/* alternatif sunum — menüde link yok, elle açılıyor */}
+        <Route path="/kategori-alternatif" element={<KategoriAlternatif />} />
       </Routes>
     </>
   )

@@ -1,124 +1,170 @@
-import { useEffect, useRef, useState } from 'react'
+/*
+  MENÜ KATEGORİLERİ — Kaynak: component-havuzu-main-2 / components/sections/SingleFinMenu.tsx
+  Mekanik birebir: üst üste dizili dev başlıklar; imleç bir başlığa gelince başlık accent
+  rengine döner ve İKİ YANINA eğik polaroid görseller kayarak girer. Saf CSS hover
+  (`.mk-baslik:hover ~ .mk-foto`) — JS yok, tepki anında.
+
+  VİBE UYARLAMASI:
+   · Young Serif → Cy Grotesk Grand (sitenin display fontu), uppercase.
+   · Zeytin yeşili/krem palet → krem zemin + kömür siyahı başlık + bordo accent.
+   · Kaynaktaki DALGALI ÇİZGİ atıldı (kullanıcı: "siteni vibe'ını bozar"). Yerine markanın
+     kendi malzemesi: servis kağıdının KIRMIZI-BEYAZ DAMA şeridi. Aynı mekanik
+     (scaleX .6→1 + opacity), bambaşka karakter.
+*/
 
 const KATEGORILER = [
-  { isim: 'SANDWICHES', href: '/menu#sandwiches', gorsel: '/images/2.jpg' },
-  { isim: 'SNACKS',     href: '/menu#snacks',     gorsel: '/images/1.jpg' },
-  { isim: 'SWEETS',     href: '/menu#sweets',     gorsel: '/images/3.jpg' },
+  {
+    isim:  'Sandwiches',
+    href:  '/menu#sandwiches',
+    sol:   { src: '/images/4.jpg', egim: -7 },
+    sag:   { src: '/images/1.jpg', egim:  6 },
+  },
+  {
+    isim:  'Snacks',
+    href:  '/menu#snacks',
+    sol:   { src: '/images/2.jpg', egim:  8 },
+    sag:   { src: '/images/3.jpg', egim:  6 },
+  },
+  {
+    isim:  'Sweets',
+    href:  '/menu#sweets',
+    sol:   { src: '/images/ekmek.jpg',  egim:  7 },
+    sag:   { src: '/thestage/3.jpg',    egim: -5 },
+  },
 ]
 
 export default function MenuKategorileri() {
-  const [cursor, setCursor]   = useState({ x: 0, y: 0, visible: false, gorsel: null })
-  const rafRef                = useRef(null)
-  const posRef                = useRef({ x: 0, y: 0 })
-
-  /* Smooth cursor follow with rAF */
-  useEffect(() => {
-    const onMove = (e) => {
-      posRef.current = { x: e.clientX, y: e.clientY }
-    }
-    window.addEventListener('mousemove', onMove)
-
-    const tick = () => {
-      setCursor((prev) => ({
-        ...prev,
-        x: posRef.current.x,
-        y: posRef.current.y,
-      }))
-      rafRef.current = requestAnimationFrame(tick)
-    }
-    rafRef.current = requestAnimationFrame(tick)
-
-    return () => {
-      window.removeEventListener('mousemove', onMove)
-      cancelAnimationFrame(rafRef.current)
-    }
-  }, [])
-
-  const showCursor = (gorsel) =>
-    setCursor((p) => ({ ...p, visible: true, gorsel }))
-
-  const hideCursor = () =>
-    setCursor((p) => ({ ...p, visible: false, gorsel: null }))
-
   return (
-    <section
-      className="relative w-full pt-16 pb-24 overflow-hidden"
-      style={{ background: 'var(--color-light)' }}
-    >
-      {/* Custom cursor */}
-      <div
-        className="fixed pointer-events-none z-50 rounded-full overflow-hidden"
-        style={{
-          width:      '120px',
-          height:     '120px',
-          top:        cursor.y - 60,
-          left:       cursor.x - 60,
-          opacity:    cursor.visible ? 1 : 0,
-          transform:  cursor.visible ? 'scale(1)' : 'scale(0.6)',
-          transition: 'opacity 0.25s ease, transform 0.25s ease',
-          boxShadow:  '0 8px 32px rgba(0,0,0,0.22)',
-        }}
-      >
-        {cursor.gorsel && (
+    <section className="mk-section">
+      <style>{`
+        .mk-section{
+          position: relative;
+          background: var(--color-light);
+          padding: clamp(5rem, 12vh, 9rem) 0;
+          overflow: clip;
+        }
+
+        .mk-eyebrow{
+          font-family: 'ITC Avant Garde Gothic Pro', 'Poppins', sans-serif;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: .45em;
+          text-transform: uppercase;
+          color: var(--color-accent);
+          text-align: center;
+          margin: 0 0 clamp(2rem, 5vh, 3.5rem);
+        }
+
+        .mk-satir{
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: clamp(120px, 19vh, 250px);
+        }
+
+        .mk-baslik{
+          position: relative;
+          z-index: 2;
+          display: inline-block;
+          font-family: 'Cy Grotesk Grand', 'Archivo Black', sans-serif;
+          text-transform: uppercase;
+          font-size: clamp(2.4rem, 8vw, 7rem);
+          line-height: .9;
+          letter-spacing: -.02em;
+          color: #150C0C;
+          text-decoration: none;
+          white-space: nowrap;
+          transition: color 420ms cubic-bezier(.22,1,.36,1),
+                      transform 420ms cubic-bezier(.22,1,.36,1);
+        }
+        .mk-baslik:hover{
+          color: var(--color-accent);
+          transform: scale(1.015);
+        }
+
+        /* DAMA ŞERİDİ — dalgalı çizginin yerine geçen marka malzemesi.
+           Servis kağıdının deseni: 12px'lik bordo/krem kareler. */
+        .mk-dama{
+          position: absolute;
+          left: 50%;
+          bottom: -.42em;
+          width: clamp(140px, 66%, 300px);
+          height: 22px;                       /* 2 sıra 11px kare — küçükken noktalı çizgi gibi okunuyor */
+          background:
+            repeating-conic-gradient(var(--color-accent) 0% 25%, #FFFFFF 0% 50%) 0 0 / 22px 22px;
+          transform: translateX(-50%) scaleX(.6);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 380ms ease,
+                      transform 500ms cubic-bezier(.22,1,.36,1);
+        }
+        .mk-baslik:hover .mk-dama{
+          opacity: 1;
+          transform: translateX(-50%) scaleX(1);
+        }
+
+        /* yanlardaki polaroidler */
+        .mk-foto{
+          position: absolute;
+          top: 50%;
+          z-index: 1;
+          width: clamp(150px, 18vw, 290px);
+          aspect-ratio: 35 / 45;
+          border-radius: 4px;
+          object-fit: cover;
+          box-shadow: 0 26px 50px -18px rgba(21,12,12,.5);
+          opacity: 0;
+          pointer-events: none;
+          will-change: transform, opacity;
+          transition: opacity 550ms cubic-bezier(.22,1,.36,1),
+                      transform 600ms cubic-bezier(.22,1,.36,1);
+        }
+        .mk-foto-sol { left:  clamp(1.5rem, 4vw, 5rem);  transform: translate(-44px,-50%) rotate(var(--egim)) scale(.9); }
+        .mk-foto-sag { right: clamp(1.5rem, 4vw, 5rem);  transform: translate( 44px,-50%) rotate(var(--egim)) scale(.9); }
+
+        .mk-baslik:hover ~ .mk-foto-sol,
+        .mk-baslik:hover ~ .mk-foto-sag{
+          opacity: 1;
+          transform: translate(0,-50%) rotate(var(--egim)) scale(1);
+        }
+
+        @media (max-width: 767px){
+          .mk-foto{ display: none; }
+          .mk-satir{ min-height: clamp(92px, 14vh, 150px); }
+        }
+        @media (prefers-reduced-motion: reduce){
+          .mk-baslik, .mk-dama, .mk-foto{ transition-duration: 1ms; }
+        }
+      `}</style>
+
+      <p className="mk-eyebrow">✦&nbsp;&nbsp;Menü&nbsp;&nbsp;✦</p>
+
+      {KATEGORILER.map((kat) => (
+        <div className="mk-satir" key={kat.isim}>
+          {/* lang="en": belge lang="tr" olduğu için text-transform:uppercase
+              küçük "i"yi "İ" yapıyordu (SANDWİCHES). Kategori adları İngilizce. */}
+          <a className="mk-baslik" href={kat.href} lang="en">
+            {kat.isim}
+            <span className="mk-dama" aria-hidden="true" />
+          </a>
+
           <img
-            src={cursor.gorsel}
+            className="mk-foto mk-foto-sol"
+            src={kat.sol.src}
             alt=""
-            className="w-full h-full object-cover"
+            loading="lazy"
+            style={{ '--egim': `${kat.sol.egim}deg` }}
           />
-        )}
-      </div>
-
-      {/* Kategori listesi */}
-      <div className="flex flex-col sm:flex-row items-center justify-center">
-        {KATEGORILER.map((kat, i) => (
-          <div key={kat.isim} className="flex items-center">
-
-            {/* Dikey ayırıcı */}
-            {i > 0 && (
-              <div
-                className="hidden sm:block mx-4 md:mx-5"
-                style={{
-                  width:      '1px',
-                  height:     'clamp(2.5rem, 5vw, 4rem)',
-                  background: 'rgba(26,26,26,0.2)',
-                }}
-              />
-            )}
-
-            {/* Kategori linki */}
-            <a
-              href={kat.href}
-              className="group relative font-bungee leading-none select-none"
-              style={{
-                fontSize:       'clamp(2rem, 6vw, 10rem)',
-                color:          '#1a1a1a',
-                letterSpacing:  '-0.02em',
-                textDecoration: 'none',
-              }}
-              onMouseEnter={() => showCursor(kat.gorsel)}
-              onMouseLeave={hideCursor}
-            >
-              {/* Text rengi hover */}
-              <span
-                className="relative inline-block transition-colors duration-300 group-hover:text-brand-orange"
-              >
-                {kat.isim}
-
-                {/* Alttan kayan turuncu underline */}
-                <span
-                  className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full rounded-full"
-                  style={{
-                    background:  'var(--color-accent)',
-                    transition:  'width 0.3s cubic-bezier(0.4,0,0.2,1)',
-                  }}
-                />
-              </span>
-            </a>
-
-          </div>
-        ))}
-      </div>
-
+          <img
+            className="mk-foto mk-foto-sag"
+            src={kat.sag.src}
+            alt=""
+            loading="lazy"
+            style={{ '--egim': `${kat.sag.egim}deg` }}
+          />
+        </div>
+      ))}
     </section>
   )
 }

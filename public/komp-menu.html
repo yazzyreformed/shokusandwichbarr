@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHO-KU · Menü Sayfası — Konsept Kompları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Covered+By+Your+Grace&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bordo:#773636; --beyaz:#fff; --gri:#A7A8AA;
+  --kagit:#F7E4DD;            /* geçici: placeholder fotoğrafın kendi zemini */
+  --ink:#150C0C;
+  --display:'Archivo Black',Impact,sans-serif;   /* → Cy Grotesk Grand */
+  --govde:'Poppins',system-ui,sans-serif;         /* → ITC Avant Garde Gothic Pro */
+  --el:'Covered By Your Grace',cursive;
+  --daktilo:'Courier Prime',monospace;            /* basılı menünün açıklama fontu */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1b1b1b;color:#fff;font-family:var(--govde);padding:40px 20px 120px}
+
+/* ── komp sayfası kabuğu ── */
+.sayfa-basi{max-width:1180px;margin:0 auto 56px}
+.sayfa-basi h1{font-family:var(--display);font-size:30px;letter-spacing:-.01em}
+.sayfa-basi p{color:#aaa;font-size:14px;line-height:1.7;margin-top:12px;max-width:760px}
+.konsept{max-width:1180px;margin:0 auto 96px}
+.konsept-etiket{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.konsept-etiket .kod{font-family:var(--display);font-size:13px;background:#fff;color:#1b1b1b;padding:3px 9px;border-radius:3px}
+.konsept-etiket h2{font-family:var(--display);font-size:26px}
+.konsept-not{color:#9a9a9a;font-size:13.5px;line-height:1.75;max-width:820px;margin-bottom:6px}
+.konsept-not b{color:#e8d5d0}
+.kare-etiket{font-family:var(--daktilo);font-size:11px;color:#777;letter-spacing:.14em;text-transform:uppercase;margin:26px 0 8px}
+.ekran{border-radius:5px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* ── ortak: sahte navbar ── */
+.nav{display:flex;justify-content:center;gap:34px;padding:16px 0;font-family:var(--display);
+     font-size:10.5px;letter-spacing:.16em;background:var(--bordo);color:#fff}
+.nav span{opacity:.5}.nav span.on{opacity:1}
+
+/* ── geçiş şeridi: dama deseni ──
+   2 sıra × 22px bordo kare. Basılı menünün kenar şeridiyle ve Choppers'taki
+   dikey dama bandıyla aynı malzeme. Kağıt zeminin üstünde duruyor. */
+.desen{height:44px;background:var(--kagit);
+  background-image:repeating-conic-gradient(var(--bordo) 0% 25%, transparent 0% 50%);
+  background-size:44px 44px;background-position:0 0}
+
+/* ── ortak: kategori rayı ── */
+.ray{display:flex;justify-content:center;gap:6px;padding:20px 24px 8px}
+.ray-item{width:132px;text-align:center;padding:10px 6px 12px;border-radius:4px;cursor:pointer}
+.ray-item img{width:66px;height:66px;object-fit:contain;display:block;margin:0 auto 6px}
+.ray-item .ad{font-family:var(--display);font-size:10.5px;letter-spacing:.09em;color:var(--bordo)}
+.ray-item.on{background:var(--bordo)}
+.ray-item.on .ad{color:#fff}
+
+/* ═══════════ KONSEPT A — TEPSİ ═══════════ */
+.A{background:var(--kagit);padding-bottom:44px}
+.A .mozaik{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 30px 0;max-width:1000px;margin:0 auto}
+.A .blok{position:relative;padding:20px 22px 22px;overflow:visible;min-height:150px;
+         transition:background .18s,color .18s}
+.A .blok.dolu{background:var(--bordo);color:#fff}
+.A .blok.bos{background:transparent;color:var(--bordo);box-shadow:inset 0 0 0 2px var(--bordo)}
+.A .ust{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.A .no{font-family:var(--display);font-size:19px;letter-spacing:.03em}
+.A .fiyat{font-family:var(--display);font-size:19px}
+.A .ana{font-family:var(--govde);font-weight:700;font-size:13.5px;margin-top:9px;max-width:74%}
+.A .aciklama{font-family:var(--daktilo);font-style:italic;font-size:12px;line-height:1.55;margin-top:5px;max-width:74%}
+.A .yaninda{font-family:var(--daktilo);font-size:10px;line-height:1.45;margin-top:9px;opacity:.62;max-width:70%}
+/* şımarık an: ürün bloğun dışına taşar */
+.A .urun{position:absolute;right:-26px;bottom:-22px;width:132px;transform:rotate(-7deg);
+         filter:drop-shadow(0 12px 22px rgba(0,0,0,.3));pointer-events:none}
+.A .rozet{display:inline-block;font-family:var(--govde);font-size:8.5px;font-weight:700;letter-spacing:.14em;
+          border:1px solid currentColor;border-radius:20px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.A .tarih{font-family:var(--daktilo);font-style:italic;font-size:10px;color:var(--bordo);opacity:.55;
+          text-align:right;max-width:1000px;margin:14px auto 0;padding:0 30px}
+
+/* ═══════════ KONSEPT B — O'NUN İÇİ ═══════════ */
+.B{background:var(--kagit);padding-bottom:40px}
+.B .wordmark{display:flex;justify-content:center;align-items:center;gap:4px;padding:34px 0 6px}
+.B .harf{font-family:var(--display);font-size:118px;line-height:.8;color:var(--bordo)}
+.B .h1{transform:rotate(-6deg)}.B .h2{transform:rotate(4deg)}
+.B .h4{transform:rotate(-3deg)}.B .h5{transform:rotate(6deg)}
+.B .delik{width:132px;height:132px;border-radius:50%;border:23px solid var(--bordo);
+          overflow:hidden;position:relative;transform:rotate(-2deg);flex-shrink:0}
+.B .delik img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.5)}
+.B .altbilgi{text-align:center;font-family:var(--el);font-size:21px;color:var(--bordo);margin-top:2px}
+.B .izgara{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;max-width:1000px;margin:14px auto 0;padding:0 30px}
+.B .kart{text-align:center;padding:12px 8px 16px;border-radius:4px}
+.B .kart img{width:100%;max-width:158px;display:block;margin:0 auto}
+.B .kart .no{font-family:var(--display);font-size:12.5px;color:var(--bordo);letter-spacing:.06em;margin-top:2px}
+.B .kart .ana{font-family:var(--govde);font-weight:600;font-size:11.5px;color:var(--ink);margin-top:3px}
+.B .kart .fiyat{font-family:var(--display);font-size:15px;color:var(--bordo);margin-top:5px}
+.B .kart.on{background:var(--bordo)}
+.B .kart.on .no,.B .kart.on .ana,.B .kart.on .fiyat{color:#fff}
+
+/* ═══════════ KONSEPT C — NUMARA ═══════════ */
+.C{background:var(--kagit);padding-bottom:30px}
+.C .satirlar{max-width:1000px;margin:16px auto 0;padding:0 26px}
+.C .satir{position:relative;display:flex;align-items:center;gap:26px;padding:10px 20px;
+          border-top:2px solid var(--bordo);min-height:132px;transition:background .18s}
+.C .satir:last-child{border-bottom:2px solid var(--bordo)}
+.C .rakam{font-family:var(--display);font-size:92px;line-height:.78;color:var(--bordo);
+          letter-spacing:-.04em;flex-shrink:0;width:150px}
+.C .urun{width:150px;flex-shrink:0;margin:-16px 0;transform:rotate(-5deg);
+         filter:drop-shadow(0 10px 18px rgba(0,0,0,.22))}
+.C .metin{flex:1;min-width:0}
+.C .ana{font-family:var(--govde);font-weight:700;font-size:14.5px;color:var(--ink)}
+.C .aciklama{font-family:var(--daktilo);font-style:italic;font-size:12px;line-height:1.55;color:#6b4a4a;margin-top:4px}
+.C .yaninda{font-family:var(--daktilo);font-size:10px;color:#9b7f7f;margin-top:7px}
+.C .fiyat{font-family:var(--display);font-size:26px;color:var(--bordo);flex-shrink:0}
+/* seçili/hover: satır bordoya döner, rakam outline'a düşer */
+.C .satir.on{background:var(--bordo)}
+.C .satir.on .rakam{color:transparent;-webkit-text-stroke:2px #fff}
+.C .satir.on .ana{color:#fff}
+.C .satir.on .aciklama{color:rgba(255,255,255,.82)}
+.C .satir.on .yaninda{color:rgba(255,255,255,.5)}
+.C .satir.on .fiyat{color:#fff}
+.C .satir.on .urun{transform:rotate(-5deg) scale(1.14)}
+.C .acirozet{display:inline-block;font-family:var(--govde);font-size:8px;font-weight:700;letter-spacing:.14em;
+             background:var(--bordo);color:#fff;padding:2px 7px;border-radius:20px;margin-left:8px;vertical-align:2px}
+.C .satir.on .acirozet{background:#fff;color:var(--bordo)}
+</style>
+</head>
+<body>
+
+<div class="sayfa-basi">
+  <h1>SHO-KU · Menü sayfası — konsept turu</h1>
+  <p>
+    Üç konsept, üç ayrı damardan. Hepsi senin istediğin yapıyı taşıyor (üstte görselli kategori rayı →
+    seçilen kategorinin ürünleri altta, arkaplansız görsellerle). Ayrıştıkları yer <b>kimliği neyin
+    taşıdığı</b>: A'da basılı menünün blok grameri, B'de logonun kendi harf deliği, C'de markanın
+    ürünlere isim yerine numara verme alışkanlığı. Copy gerçek — 23.06.2026 tarihli basılı menüden.
+    Kağıt rengi şimdilik placeholder fotoğrafın kendi zemini (#F7E4DD); gerçek çekimler arkaplansız PNG
+    gelirse kağıt saf beyaza çekilebilir.
+  </p>
+</div>
+
+<!-- ══════════════════ KONSEPT A ══════════════════ -->
+<section class="konsept">
+  <div class="konsept-etiket"><span class="kod">A</span><h2>TEPSİ</h2></div>
+  <p class="konsept-not">
+    Tepsi kağıdının blok grameri ekranda yaşar: menü, bordo ve boş blokların mozaiği.
+    <b>Tek büyük buluş — sandviç bloğun dışına taşar.</b> Basılı menüde her şey dikdörtgenin içinde
+    hapis; ekranda ürün kutuyu kırıp dışarı çıkıyor. Şımarıklık tam olarak burada: kağıdın yapamadığı şey.
+    Çapa kategori rayı. Sağ altta basılı menüdeki tarih damgası duruyor.
+  </p>
+
+  <div class="kare-etiket">Oturmuş kare — SANDWICHES seçili</div>
+  <div class="ekran">
+    <div class="nav"><span>ANASAYFA</span><span class="on">MENÜ</span><span>HAKKIMIZDA</span><span>İLETİŞİM</span></div>
+    <div class="desen"></div>
+    <div class="A">
+      <div class="ray">
+        <div class="ray-item on"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">SANDWICHES</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">YANCILAR</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">İÇECEKLER</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">TATLI</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">EKSTRALAR</div></div>
+      </div>
+      <div class="mozaik">
+        <div class="blok dolu">
+          <div class="ust"><span class="no">NO 1<span class="rozet">ACI</span></span><span class="fiyat">610₺</span></div>
+          <div class="ana">150 gr Sucuk Köfte</div>
+          <div class="aciklama">Acı çilek reçeli, köz biber ve patlıcan salatası, stracciatella peyniri.</div>
+          <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+        </div>
+        <div class="blok bos">
+          <div class="ust"><span class="no">NO 2</span><span class="fiyat">690₺</span></div>
+          <div class="ana">150 gr Smash Köfte</div>
+          <div class="aciklama">El yapımı aioli sos, dana bacon, double cheddar peyniri ve karamelize soğan.</div>
+          <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+        </div>
+        <div class="blok bos">
+          <div class="ust"><span class="no">NO 3</span><span class="fiyat">660₺</span></div>
+          <div class="ana">150 gr Smash Köfte</div>
+          <div class="aciklama">El yapımı trüf mayonez, çıtır soğan, kremalı mantar sos ve stracciatella peyniri.</div>
+          <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+        </div>
+        <div class="blok dolu">
+          <div class="ust"><span class="no">NO 4<span class="rozet">ACI</span></span><span class="fiyat">650₺</span></div>
+          <div class="ana">150 gr Smash Köfte</div>
+          <div class="aciklama">Double cheddar peyniri, ballı jalapeño mayonez ve jalapeño çıtırı.</div>
+          <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+        </div>
+        <div class="blok dolu">
+          <div class="ust"><span class="no">NO 5</span><span class="fiyat">890₺</span></div>
+          <div class="ana">130 gr Beef Sando</div>
+          <div class="aciklama">Café de Paris sos.</div>
+          <div class="yaninda">Yanında: Patates Kızartması</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+        </div>
+        <div class="blok bos">
+          <div class="ust"><span class="no">NO 10<span class="rozet">VEGETARIAN</span></span><span class="fiyat">490₺</span></div>
+          <div class="ana">150 gr Falafel</div>
+          <div class="aciklama">Pancar mayonez, Yedikule marulu ve pekmezli mayonez.</div>
+          <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+        </div>
+      </div>
+      <div class="tarih">23.06.2026</div>
+    </div>
+  </div>
+
+  <div class="kare-etiket">İkinci durum — NO 2'nin üstüne gelince blok rengini takas eder</div>
+  <div class="ekran">
+    <div class="A" style="padding-top:14px">
+      <div class="mozaik" style="padding-top:8px">
+        <div class="blok bos">
+          <div class="ust"><span class="no">NO 1<span class="rozet">ACI</span></span><span class="fiyat">610₺</span></div>
+          <div class="ana">150 gr Sucuk Köfte</div>
+          <div class="aciklama">Acı çilek reçeli, köz biber ve patlıcan salatası, stracciatella peyniri.</div>
+          <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+        </div>
+        <div class="blok dolu">
+          <div class="ust"><span class="no">NO 2</span><span class="fiyat">690₺</span></div>
+          <div class="ana">150 gr Smash Köfte</div>
+          <div class="aciklama">El yapımı aioli sos, dana bacon, double cheddar peyniri ve karamelize soğan.</div>
+          <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="" style="right:-34px;bottom:-30px;width:152px;transform:rotate(-10deg)">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ KONSEPT B ══════════════════ -->
+<section class="konsept">
+  <div class="konsept-etiket"><span class="kod">B</span><h2>O'NUN İÇİ</h2></div>
+  <p class="konsept-not">
+    <b>Tek büyük buluş — logodaki O'nun deliği gerçek bir pencere.</b> Marka kılavuzunun pattern
+    sayfasında SHO-KU wordmark'ındaki O'nun içine zaten shokupan dilimi gömülmüş; bu konsept o deliği
+    canlandırıyor: seçili kategorinin ürünü harfin içinden görünüyor, kategori değişince delikten yeni
+    ürün akıyor. Sayfanın çapası wordmark. Bu fikir SHO-KU dışında hiçbir markada var olamaz —
+    başka bir logoda o delik yok.
+  </p>
+
+  <div class="kare-etiket">Oturmuş kare — SANDWICHES seçili, delikte aktif ürün</div>
+  <div class="ekran">
+    <div class="nav"><span>ANASAYFA</span><span class="on">MENÜ</span><span>HAKKIMIZDA</span><span>İLETİŞİM</span></div>
+    <div class="desen"></div>
+    <div class="B">
+      <div class="wordmark">
+        <span class="harf h1">S</span><span class="harf h2">H</span>
+        <span class="delik"><img src="/menu/urun-placeholder.jpg" alt=""></span>
+        <span class="harf h4">K</span><span class="harf h5">U</span>
+      </div>
+      <div class="altbilgi">best bad food in town</div>
+      <div class="ray">
+        <div class="ray-item on"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">SANDWICHES</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">YANCILAR</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">İÇECEKLER</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">TATLI</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">EKSTRALAR</div></div>
+      </div>
+      <div class="izgara">
+        <div class="kart on"><img src="/menu/urun-placeholder.jpg" alt=""><div class="no">NO 1</div><div class="ana">150 gr Sucuk Köfte</div><div class="fiyat">610₺</div></div>
+        <div class="kart"><img src="/menu/urun-placeholder.jpg" alt=""><div class="no">NO 2</div><div class="ana">150 gr Smash Köfte</div><div class="fiyat">690₺</div></div>
+        <div class="kart"><img src="/menu/urun-placeholder.jpg" alt=""><div class="no">NO 3</div><div class="ana">150 gr Smash Köfte</div><div class="fiyat">660₺</div></div>
+        <div class="kart"><img src="/menu/urun-placeholder.jpg" alt=""><div class="no">NO 4</div><div class="ana">150 gr Smash Köfte</div><div class="fiyat">650₺</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kare-etiket">İkinci durum — YANCILAR'a geçildi: delikteki ürün ve ızgara değişti</div>
+  <div class="ekran">
+    <div class="B">
+      <div class="wordmark">
+        <span class="harf h1">S</span><span class="harf h2">H</span>
+        <span class="delik"><img src="/menu/urun-placeholder.jpg" alt="" style="transform:scale(2.1) translate(6%,10%)"></span>
+        <span class="harf h4">K</span><span class="harf h5">U</span>
+      </div>
+      <div class="altbilgi">best bad food in town</div>
+      <div class="ray">
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">SANDWICHES</div></div>
+        <div class="ray-item on"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">YANCILAR</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">İÇECEKLER</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">TATLI</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">EKSTRALAR</div></div>
+      </div>
+      <div class="izgara">
+        <div class="kart on"><img src="/menu/urun-placeholder.jpg" alt=""><div class="no">—</div><div class="ana">Sade Patates Kızartması</div><div class="fiyat">190₺</div></div>
+        <div class="kart"><img src="/menu/urun-placeholder.jpg" alt=""><div class="no">—</div><div class="ana">Trüf Parmesanlı Patates</div><div class="fiyat">280₺</div></div>
+        <div class="kart"><img src="/menu/urun-placeholder.jpg" alt=""><div class="no">—</div><div class="ana">Türk işi Patates</div><div class="fiyat">275₺</div></div>
+        <div class="kart"><img src="/menu/urun-placeholder.jpg" alt=""><div class="no">—</div><div class="ana">Sebze Tempura</div><div class="fiyat">225₺</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ KONSEPT C ══════════════════ -->
+<section class="konsept">
+  <div class="konsept-etiket"><span class="kod">C</span><h2>NUMARA</h2></div>
+  <p class="konsept-not">
+    Bu markanın sandviçlerinin adı yok — NO 1, NO 2, NO 3. Menünün en tuhaf ve en akılda kalıcı yanı bu.
+    <b>Tek büyük buluş — numaranın kendisi ürünün çerçevesi.</b> Dev rakam satırın çapası; sandviç
+    rakamın üstüne biniyor. Satıra gelince satır bordoya dönüyor, rakam içi boşalıp outline'a düşüyor,
+    ürün büyüyor. İsimleri olan bir markada bu fikir kurulamaz.
+  </p>
+
+  <div class="kare-etiket">Oturmuş kare — SANDWICHES listesi</div>
+  <div class="ekran">
+    <div class="nav"><span>ANASAYFA</span><span class="on">MENÜ</span><span>HAKKIMIZDA</span><span>İLETİŞİM</span></div>
+    <div class="desen"></div>
+    <div class="C">
+      <div class="ray">
+        <div class="ray-item on"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">SANDWICHES</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">YANCILAR</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">İÇECEKLER</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">TATLI</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">EKSTRALAR</div></div>
+      </div>
+      <div class="satirlar">
+        <div class="satir">
+          <div class="rakam">01</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+          <div class="metin">
+            <div class="ana">150 gr Sucuk Köfte<span class="acirozet">ACI</span></div>
+            <div class="aciklama">Acı çilek reçeli, köz biber ve patlıcan salatası, stracciatella peyniri.</div>
+            <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          </div>
+          <div class="fiyat">610₺</div>
+        </div>
+        <div class="satir on">
+          <div class="rakam">02</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+          <div class="metin">
+            <div class="ana">150 gr Smash Köfte</div>
+            <div class="aciklama">El yapımı aioli sos, dana bacon, double cheddar peyniri ve karamelize soğan.</div>
+            <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          </div>
+          <div class="fiyat">690₺</div>
+        </div>
+        <div class="satir">
+          <div class="rakam">03</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+          <div class="metin">
+            <div class="ana">150 gr Smash Köfte</div>
+            <div class="aciklama">El yapımı trüf mayonez, çıtır soğan, kremalı mantar sos ve stracciatella peyniri.</div>
+            <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          </div>
+          <div class="fiyat">660₺</div>
+        </div>
+        <div class="satir">
+          <div class="rakam">10</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+          <div class="metin">
+            <div class="ana">150 gr Falafel<span class="acirozet">VEGETARIAN</span></div>
+            <div class="aciklama">Pancar mayonez, Yedikule marulu ve pekmezli mayonez.</div>
+            <div class="yaninda">Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.</div>
+          </div>
+          <div class="fiyat">490₺</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kare-etiket">Çapa devri — İÇECEKLER seçili: numara yok, dev yuvayı fiyat dolduruyor</div>
+  <div class="ekran">
+    <div class="C">
+      <div class="ray">
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">SANDWICHES</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">YANCILAR</div></div>
+        <div class="ray-item on"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">İÇECEKLER</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">TATLI</div></div>
+        <div class="ray-item"><img src="/menu/urun-placeholder.jpg" alt=""><div class="ad">EKSTRALAR</div></div>
+      </div>
+      <div class="satirlar">
+        <div class="satir">
+          <div class="rakam" style="font-size:58px">100₺</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+          <div class="metin"><div class="ana">Özerhisar Ayran</div></div>
+        </div>
+        <div class="satir on">
+          <div class="rakam" style="font-size:58px">105₺</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+          <div class="metin"><div class="ana">Fesleğenli Ayran</div></div>
+        </div>
+        <div class="satir">
+          <div class="rakam" style="font-size:58px">75₺</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+          <div class="metin"><div class="ana">Soda</div></div>
+        </div>
+        <div class="satir">
+          <div class="rakam" style="font-size:58px">60₺</div>
+          <img class="urun" src="/menu/urun-placeholder.jpg" alt="">
+          <div class="metin"><div class="ana">Su</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ?k=A|B|C ile tek konsept göster — komp sayfasını parça parça incelemek için */
+(function(){
+  var k=new URLSearchParams(location.search).get('k');
+  if(!k) return;
+  var i={A:0,B:1,C:2}[k.toUpperCase()];
+  if(i===undefined) return;
+  document.querySelector('.sayfa-basi').style.display='none';
+  document.querySelectorAll('.konsept').forEach(function(s,n){
+    if(n!==i) s.style.display='none';
+  });
+  document.body.style.paddingTop='16px';
+
+  /* &f=N — o konseptin yalnız N. karesini göster (scroll'suz yakalamak için) */
+  var f=new URLSearchParams(location.search).get('f');
+  if(f){
+    var kon=document.querySelectorAll('.konsept')[i];
+    var idx=parseInt(f,10)-1, sayac=0;
+    kon.querySelectorAll('.kare-etiket, .ekran').forEach(function(el){
+      var kareNo=Math.floor(sayac/2); sayac++;
+      if(kareNo!==idx) el.style.display='none';
+    });
+  }
+})();
+</script>
+</body>
+</html>

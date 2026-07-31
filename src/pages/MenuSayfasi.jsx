@@ -1,354 +1,529 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import MenuBasligi from '../components/MenuBasligi'
+import { IKONLAR } from '../components/Ikonlar'
 
-/* ── MENÜ VERİSİ ─────────────────────────────────────────────────────── */
+/*
+  MENÜ SAYFASI — konsept "NUMARA"
+
+  Çekirdek fikir: bu markanın sandviçlerinin adı yok, numarası var (NO 1…NO 10).
+  Menünün en tuhaf ve en akılda kalıcı yanı bu. Burada numara bir rozet değil,
+  satırın ÇAPASI: dev rakam solda durur, ürün fotoğrafı rakamın üstüne biner.
+  Satıra gelince satır bordoya döner, rakam içi boşalıp outline'a düşer, ürün büyür.
+
+  ÇAPA DEVRİ — numarası olmayan kategorilerde (içecek, ekstra, yancı) dev yuvayı
+  FİYAT doldurur. Böylece her satırda tek dev display elemanı olması grameri korunur;
+  o kategorilerde en işe yarar bilgi zaten fiyattır.
+
+  YOĞUNLUĞA GÖRE YERLEŞİM — açıklaması olan kategoriler tam genişlik tek kolon
+  ('satir'); seyrek kategoriler aynı satır dilinde ama çok kolon ('izgara'), yoksa
+  satırın sağı boş kalıyor. Ekstralarda görsel yuvası hiç yok.
+
+  Zemin: --brand-kagit (#F7E4DD) — ürün fotoğraflarının çekim zeminiyle aynı ton,
+  arkaplansız görseller sayfaya dikişsiz otursun diye. Site geneli koyu; menü
+  sayfasının kağıda dönmesi basılı tepsi menüsüne bilinçli bir selam.
+
+  Veri kaynağı: işletmenin basılı tepsi menüsü, 23.06.2026 tarihli sürüm.
+*/
+
+const GORSEL = '/menu/urun-placeholder.jpg'   // geçici — her ürün için ayrı çekim gelecek
+
+const YANINDA_STD = 'Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.'
+
 const MENU = [
   {
     id: 'sandwiches',
     baslik: 'SANDWICHES',
+    yerlesim: 'satir',
+    gorsel: GORSEL,
     urunler: [
-      { etiket: 'NO 1', fiyat: '550', aciklama: '150 gr smash köfte, balzamik glaze, karamelize pembe domates, fesleğen, suda mozzarella peyniri. Yanında turşu ve Japon salatalıkları.' },
-      { etiket: 'NO 2', fiyat: '600', aciklama: '150 gr smash köfte, el yapımı aioli sos, dana bacon, double cheddar peyniri, karamelize soğan. Yanında turşu ve Japon salatalıkları.' },
-      { etiket: 'NO 3', fiyat: '580', aciklama: '150 gr smash köfte, el yapımı trüflü mayonez, çıtır soğan, ızgara mantar, parmesan peyniri. Yanında turşu ve Japon salatalıkları.' },
-      { etiket: 'NO 4', fiyat: '550', aciklama: '150 gr smash köfte, el yapımı acı picante sos, jalapeno biberi, double cheddar peyniri. Yanında turşu ve Japon salatalıkları.' },
-      { etiket: 'NO 5', fiyat: '550', aciklama: '150 gr smash köfte, el yapımı ballı hardal, pembe domates, Yedikule marul. Yanında Japon salatalıkları.' },
-      { etiket: 'NO 6', fiyat: '700', aciklama: '120 gr sekiz saat pişmiş tiftiklenmiş dana döş, el yapımı BBQ sos, tatlı burger turşusu, double cheddar peyniri, karamelize soğan. Yanında turşu ve Japon salatalıkları.' },
-      { etiket: 'NO 7', fiyat: '730', aciklama: '120 gr sekiz saat pişmiş dana döş, Yedikule marul, chili confit aioli sos, İsveç emmental peyniri. Yanında turşu ve Japon salatalıkları.' },
-      { etiket: 'NO 8', fiyat: '480', aciklama: '150 gr kızarmış tavuk, mor coleslaw, el yapımı sriracha mayonez, Yedikule marul. Yanında turşu ve Japon salatalıkları.' },
+      { no: '01', etiket: 'NO 1',  ana: '150 gr Sucuk Köfte',    fiyat: '610', gorsel: GORSEL, aciklama: 'Acı çilek reçeli, köz biber ve patlıcan salatası, stracciatella peyniri.', yaninda: YANINDA_STD, rozet: 'ACI' },
+      { no: '02', etiket: 'NO 2',  ana: '150 gr Smash Köfte',    fiyat: '690', gorsel: GORSEL, aciklama: 'El yapımı aioli sos, dana bacon, double cheddar peyniri ve karamelize soğan.', yaninda: YANINDA_STD },
+      { no: '03', etiket: 'NO 3',  ana: '150 gr Smash Köfte',    fiyat: '660', gorsel: GORSEL, aciklama: 'El yapımı trüf mayonez, çıtır soğan, kremalı mantar sos ve stracciatella peyniri.', yaninda: YANINDA_STD },
+      { no: '04', etiket: 'NO 4',  ana: '150 gr Smash Köfte',    fiyat: '650', gorsel: GORSEL, aciklama: 'Double cheddar peyniri, ballı jalapeño mayonez ve jalapeño çıtırı.', yaninda: YANINDA_STD, rozet: 'ACI' },
+      { no: '05', etiket: 'NO 5',  ana: '130 gr Beef Sando',     fiyat: '890', gorsel: GORSEL, aciklama: 'Café de Paris sos.', yaninda: 'Patates Kızartması' },
+      { no: '06', etiket: 'NO 6',  ana: '130 gr Dana Bonfile',   fiyat: '810', gorsel: GORSEL, aciklama: 'Demi-glace sos, chimichurri sos, mozzarella peyniri ve aioli sos.', yaninda: YANINDA_STD },
+      { no: '07', etiket: 'NO 7',  ana: '130 gr Dana Bonfile',   fiyat: '810', gorsel: GORSEL, aciklama: 'Peynir dip sos ve acı chili biberi.', yaninda: YANINDA_STD },
+      { no: '08', etiket: 'NO 8',  ana: '150 gr Kızarmış Tavuk', fiyat: '550', gorsel: GORSEL, aciklama: 'Sezar sos, Yedikule marulu, kırmızı marul ve stracciatella peyniri.', yaninda: YANINDA_STD, rozet: 'ACI' },
+      { no: '09', etiket: 'NO 9',  ana: '150 gr Kızarmış Tavuk', fiyat: '550', gorsel: GORSEL, aciklama: 'Mor coleslaw, sriracha mayonez ve Yedikule marulu.', yaninda: YANINDA_STD },
+      { no: '10', etiket: 'NO 10', ana: '150 gr Falafel',        fiyat: '490', gorsel: GORSEL, aciklama: 'Pancar mayonez, Yedikule marulu ve pekmezli mayonez.', yaninda: YANINDA_STD, rozet: 'VEGETARIAN' },
+      /* KIDS MENÜ'nün numarası yok — çapa yuvasını kendi adı dolduruyor */
+      { no: 'KIDS', kucukCapa: true, etiket: 'KIDS MENÜ', ana: '100 gr Köfte', fiyat: '490', gorsel: GORSEL, aciklama: 'Cheddar peyniri, pembe domates ve Yedikule marulu.', yaninda: 'Patates Kızartması' },
     ],
   },
   {
-    id: 'snacks',
-    baslik: 'SNACKS',
+    /* Basılı menüde "YANCILAR" */
+    id: 'yancilar',
+    baslik: 'YANCILAR',
+    yerlesim: 'izgara',
+    kolon: 2,
+    gorsel: GORSEL,
     urunler: [
-      { etiket: null, isim: 'Sade Patates Kızartması',                                                              fiyat: '150', aciklama: null },
-      { etiket: null, isim: 'Trüflü & Parmesanlı Patates Kızartması',                                               fiyat: '200', aciklama: null },
-      { etiket: null, isim: 'Trüf Köpüklü Aioli Soslu Parmesanlı Patates Kızartması',                               fiyat: '250', aciklama: null },
-      { etiket: null, isim: 'Kızarmış Shokupan Ekmekleri, Peynir Sos, Şerit Biber, Frenk Soğanı, Çıtır Dana Bacon', fiyat: '270', aciklama: null },
+      { ana: 'Sade Patates Kızartması',            fiyat: '190', gorsel: GORSEL },
+      { ana: 'Trüf Parmesanlı Patates Kızartması', fiyat: '280', gorsel: GORSEL },
+      { ana: 'Türk işi Patates Kızartması',        fiyat: '275', gorsel: GORSEL },
+      { ana: 'Sebze Tempura',                      fiyat: '225', gorsel: GORSEL },
+      { ana: 'Corn Tempura', aciklama: 'Teriyaki ve Lime Mayonez ile', fiyat: '225', gorsel: GORSEL },
     ],
   },
   {
-    id: 'sweets',
-    baslik: 'SWEETS',
+    /* Basılı menüde "İÇECEKLER" */
+    id: 'icecekler',
+    baslik: 'İÇECEKLER',
+    yerlesim: 'izgara',
+    kolon: 3,
+    gorsel: GORSEL,
     urunler: [
-      { etiket: null, isim: 'Kasnak Tiramisu (alkollü/alkolsüz)', fiyat: '390', aciklama: 'El yapımı mascarpone kreması ile yapılan tiramisumuz masaya servis edilir.' },
-      { etiket: null, isim: 'Chocolate Ravioli',                   fiyat: '350', aciklama: 'Vişne sosuyla servis edilir.' },
+      { ana: 'Özerhisar Ayran',  fiyat: '100', gorsel: GORSEL },
+      { ana: 'Fesleğenli Ayran', fiyat: '105', gorsel: GORSEL },
+      { ana: 'Coca-Cola',        fiyat: '100', gorsel: GORSEL },
+      { ana: 'Fanta',            fiyat: '100', gorsel: GORSEL },
+      { ana: 'Fuse Tea',         fiyat: '100', gorsel: GORSEL },
+      { ana: 'Tunç Gazozu',      fiyat: '100', gorsel: GORSEL },
+      { ana: 'Sprite',           fiyat: '100', gorsel: GORSEL },
+      { ana: 'Soda',             fiyat: '75',  gorsel: GORSEL },
+      { ana: 'Su',               fiyat: '60',  gorsel: GORSEL },
     ],
   },
   {
-    id: 'drinks',
-    baslik: 'DRINKS',
+    /* Tek ürün — basılı menüde de dev bir banttır, o hakkı burada da alıyor */
+    id: 'tatli',
+    baslik: 'TATLI',
+    yerlesim: 'bant',
+    gorsel: GORSEL,
     urunler: [
-      { etiket: null, isim: 'Özerhisar Ayran',                        fiyat: '90'  },
-      { etiket: null, isim: 'Fesleğenli Ayran',                        fiyat: '95'  },
-      { etiket: null, isim: 'Coca Cola',                                fiyat: '90'  },
-      { etiket: null, isim: 'Coca Cola Zero',                           fiyat: '90'  },
-      { etiket: null, isim: 'Fanta',                                    fiyat: '90'  },
-      { etiket: null, isim: 'Fuse Tea — Limon, Mango, Şeftali',        fiyat: '90'  },
-      { etiket: null, isim: 'Tunç Gazozu',                              fiyat: '90'  },
-      { etiket: null, isim: 'Sprite',                                   fiyat: '90'  },
-      { etiket: null, isim: 'Su',                                       fiyat: '50'  },
+      { ana: 'TIRAMISU', altbilgi: ['ALKOLLÜ', 'ALKOLSÜZ'], fiyat: '450', gorsel: GORSEL },
     ],
   },
   {
-    id: 'extra',
-    baslik: 'EXTRA',
-    tip: 'extra',
+    /* Basılı menüde "EKSTRALAR" — sos listesi, görsel yuvası yok */
+    id: 'ekstralar',
+    baslik: 'EKSTRALAR',
+    yerlesim: 'izgara',
+    kolon: 3,
+    gorselsiz: true,
+    /* Ekstralar sos ve porsiyon eklemesi — ürün fotoğrafı olmayacak.
+       Rayda kılavuzun kendi ikon setinden çatal-kaşık-bıçak kullanılıyor. */
+    gorsel: null,
+    ikon: 'catalKasik',
     urunler: [
-      { isim: 'Burger köftesi',                  fiyat: '100' },
-      { isim: 'Cheddar peyniri',                  fiyat: '35'  },
-      { isim: 'Dana bacon',                        fiyat: '50'  },
-      { isim: 'El yapımı aioli sos',               fiyat: '35'  },
-      { isim: 'El yapımı sriracha sos',             fiyat: '35'  },
-      { isim: 'El yapımı acı picante sos',          fiyat: '35'  },
-      { isim: 'El yapımı BBQ sos',                  fiyat: '35'  },
-      { isim: 'El yapımı chili confit aioli sos',   fiyat: '35'  },
-      { isim: 'El yapımı ballı hardal',              fiyat: '35'  },
-      { isim: 'El yapımı trüflü mayonez sos',        fiyat: '35'  },
-      { isim: 'Dörtlü sos tabağı',                   fiyat: '100' },
+      { ana: 'Burger Köftesi',                   fiyat: '150' },
+      { ana: 'Cheddar Peyniri',                  fiyat: '35'  },
+      { ana: 'Dana Bacon',                       fiyat: '75'  },
+      { ana: 'El Yapımı Aioli Sos',              fiyat: '35'  },
+      { ana: 'El Yapımı Sriracha Sos',           fiyat: '35'  },
+      { ana: 'El Yapımı Trüflü Mayonez',         fiyat: '35'  },
+      { ana: 'El Yapımı Chili Confit Aioli Sos', fiyat: '35'  },
+      { ana: 'Dörtlü Sos Tabağı',                fiyat: '100' },
+      { ana: 'Peynir Dip Sos',                   fiyat: '50'  },
     ],
   },
 ]
 
-/* ── İÇERİK BİLEŞENLERİ ──────────────────────────────────────────────── */
-
-function SandwichListesi({ urunler }) {
+/* ── Kategori rayı ───────────────────────────────────────────────────── */
+function KategoriRayi({ aktif, sec }) {
   return (
-    <div className="w-full">
-      {urunler.map((u, i) => (
-        <div
-          key={u.etiket}
-          className="group flex items-start gap-6 py-7 transition-all duration-200"
-          style={{
-            borderBottom: i < urunler.length - 1
-              ? '1px solid rgba(245,245,245,0.06)'
-              : 'none',
-          }}
-        >
-          {/* NO badge */}
-          <div className="flex-shrink-0 pt-0.5">
-            <span
-              className="font-bungee text-xs tracking-wider px-2.5 py-1 rounded"
-              style={{ background: 'var(--color-accent)', color: 'var(--color-light)' }}
-            >
-              {u.etiket}
-            </span>
-          </div>
-
-          {/* Açıklama */}
-          <p
-            className="flex-1 font-manrope text-sm leading-relaxed"
-            style={{ color: 'rgba(245,245,245,0.5)' }}
+    <nav className="mn-ray" aria-label="Menü kategorileri">
+      {MENU.map((k) => {
+        /* Fotoğrafı olmayan kategori marka ikon setine düşer (kılavuz s.24-25) */
+        const Ikon = !k.gorsel && k.ikon ? IKONLAR[k.ikon] : null
+        return (
+          <button
+            key={k.id}
+            type="button"
+            onClick={() => sec(k.id)}
+            className={`mn-ray-item${k.id === aktif ? ' on' : ''}`}
+            aria-current={k.id === aktif ? 'true' : undefined}
           >
-            {u.aciklama}
-          </p>
-
-          {/* Fiyat */}
-          <div className="flex-shrink-0 text-right">
-            <span className="font-bungee text-2xl" style={{ color: 'var(--color-light)' }}>
-              {u.fiyat}
-              <span className="text-base" style={{ color: 'var(--color-accent)' }}>₺</span>
-            </span>
-          </div>
-        </div>
-      ))}
-    </div>
+            {Ikon
+              ? <span className="mn-ray-ikon"><Ikon size={52} /></span>
+              : <img src={k.gorsel} alt="" loading="lazy" />}
+            {/* lang="en": belge lang="tr", uppercase küçük "i"yi "İ" yapıyor */}
+            <span className="ad" lang="en">{k.baslik}</span>
+          </button>
+        )
+      })}
+    </nav>
   )
 }
 
-function StandartListesi({ urunler }) {
+/* ── Tam genişlik satır — açıklaması olan kategoriler ─────────────────── */
+function SatirListesi({ urunler }) {
   return (
-    <div className="w-full">
+    <div className="mn-satirlar">
       {urunler.map((u, i) => (
-        <div
-          key={i}
-          className="flex items-baseline justify-between gap-4 py-5"
-          style={{
-            borderBottom: i < urunler.length - 1
-              ? '1px solid rgba(245,245,245,0.06)'
-              : 'none',
-          }}
-        >
-          <div className="flex-1 min-w-0">
-            <span
-              className="font-manrope font-semibold text-base"
-              style={{ color: 'var(--color-light)' }}
-            >
-              {u.isim}
-            </span>
-            {u.aciklama && (
-              <p
-                className="font-manrope text-sm italic mt-1"
-                style={{ color: 'rgba(245,245,245,0.35)' }}
-              >
-                {u.aciklama}
-              </p>
-            )}
+        <article className="mn-satir" key={u.etiket ?? u.ana}>
+          <div className={`mn-capa${u.kucukCapa ? ' kucuk' : ''}`}>
+            {u.no ?? `${u.fiyat}₺`}
           </div>
-          {/* Noktalı çizgi */}
-          <div
-            className="flex-1 h-px mx-4 hidden sm:block"
-            style={{
-              background: 'repeating-linear-gradient(90deg, rgba(245,245,245,0.15) 0, rgba(245,245,245,0.15) 3px, transparent 3px, transparent 8px)',
-              marginBottom: '4px',
-            }}
-          />
-          <span className="font-bungee text-xl flex-shrink-0" style={{ color: 'var(--color-light)' }}>
-            {u.fiyat}
-            <span className="text-sm" style={{ color: 'var(--color-accent)' }}>₺</span>
-          </span>
-        </div>
+
+          <img className="mn-urun" src={u.gorsel} alt={u.ana} loading={i < 3 ? 'eager' : 'lazy'} />
+
+          <div className="mn-metin">
+            <h3 className="mn-ana">
+              {u.ana}
+              {u.rozet && <span className="mn-rozet">{u.rozet}</span>}
+            </h3>
+            {u.aciklama && <p className="mn-aciklama">{u.aciklama}</p>}
+            {u.yaninda && <p className="mn-yaninda">Yanında: {u.yaninda}</p>}
+          </div>
+
+          <div className="mn-fiyat">{u.fiyat}₺</div>
+        </article>
       ))}
     </div>
   )
 }
 
-function ExtraListesi({ urunler }) {
+/* ── Çok kolon — seyrek kategoriler ───────────────────────────────────── */
+function IzgaraListesi({ urunler, kolon, gorselsiz }) {
   return (
-    <div className="flex flex-wrap gap-3 pt-2">
+    <div
+      className={`mn-izgara${gorselsiz ? ' gorselsiz' : ''}`}
+      style={{ '--kolon': kolon }}
+    >
       {urunler.map((u) => (
-        <div
-          key={u.isim}
-          className="flex items-center gap-2.5 px-4 py-2.5 rounded-full transition-all duration-200 hover:border-brand-orange"
-          style={{
-            border:     '1px solid rgba(245,245,245,0.1)',
-            background: 'rgba(245,245,245,0.03)',
-          }}
-        >
-          <span className="font-manrope text-sm" style={{ color: 'rgba(245,245,245,0.65)' }}>
-            {u.isim}
-          </span>
-          <span className="font-bungee text-sm" style={{ color: 'var(--color-accent)' }}>
-            {u.fiyat}₺
-          </span>
-        </div>
+        <article className="mn-hucre" key={u.ana}>
+          <div className="mn-capa kucuk">{u.fiyat}₺</div>
+          {!gorselsiz && <img className="mn-urun" src={u.gorsel} alt={u.ana} loading="lazy" />}
+          <div className="mn-metin">
+            <h3 className="mn-ana">{u.ana}</h3>
+            {u.aciklama && <p className="mn-aciklama">{u.aciklama}</p>}
+          </div>
+        </article>
       ))}
     </div>
   )
 }
 
-/* ── ANA SAYFA ────────────────────────────────────────────────────────── */
+/* ── Tek ürünlük bant — tatlı ─────────────────────────────────────────── */
+function UrunBandi({ urun }) {
+  return (
+    <div className="mn-bant">
+      <img className="mn-bant-urun" src={urun.gorsel} alt={urun.ana} loading="lazy" />
+      <h3 className="mn-bant-ad" lang="en">{urun.ana}</h3>
+      <div className="mn-bant-alt">
+        {urun.altbilgi.map((s) => <span key={s}>{s}</span>)}
+      </div>
+      <div className="mn-bant-fiyat">{urun.fiyat}₺</div>
+    </div>
+  )
+}
+
+/* ── Sayfa ────────────────────────────────────────────────────────────── */
 export default function MenuSayfasi() {
-  const [aktif, setAktif]     = useState('sandwiches')
-  const [gorunen, setGorunen] = useState('sandwiches')
-  const [fade, setFade]       = useState(true)
-  const timerRef              = useRef(null)
-
-  const kategoriSec = (id) => {
-    if (id === aktif) return
-    setFade(false)
-    clearTimeout(timerRef.current)
-    timerRef.current = setTimeout(() => {
-      setGorunen(id)
-      setAktif(id)
-      setFade(true)
-    }, 200)
-  }
-
-  useEffect(() => () => clearTimeout(timerRef.current), [])
-
-  const aktifKategori = MENU.find((m) => m.id === gorunen)
+  const [aktif, setAktif] = useState('sandwiches')
+  const kategori = MENU.find((k) => k.id === aktif)
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--color-primary)' }}>
+    <>
+      {/* Sayfayı saran bordo çerçeve — site geneliyle aynı */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed', inset: 0,
+          borderTop:   '25px solid #773636',
+          borderLeft:  '25px solid #773636',
+          borderRight: '25px solid #773636',
+          zIndex: 9999, pointerEvents: 'none',
+        }}
+      />
 
-      {/* Çerçeve */}
-      <div aria-hidden="true" style={{
-        position: 'fixed', inset: 0,
-        borderTop: '25px solid #8B1A1A',
-        borderLeft: '25px solid #8B1A1A',
-        borderRight: '25px solid #8B1A1A',
-        zIndex: 9999, pointerEvents: 'none',
-      }} />
+      <style>{`
+        .mn-sayfa{
+          background: var(--brand-kagit);
+          min-height: 100vh;
+          /* clip (hidden değil) — hidden scroll container yaratıp sticky'yi bozuyor.
+             Olmazsa fixed navbar dar ekranda sayfayı yatay kaydırıyor. */
+          overflow-x: clip;
+          /* padding — margin DEĞİL: .mn-dama'ya margin-top verilirse
+             collapse olup kağıt zeminin dışına taşıyor, üstte koyu şerit kalıyor */
+          padding-top: 96px;
+          padding-bottom: clamp(3rem, 8vh, 6rem);
+        }
 
-      <Navbar />
+        /* ── dama geçiş şeridi ──
+           Basılı menünün kenar şeridiyle aynı malzeme: 2 sıra × 22px bordo kare.
+           Navbar ile içerik arasındaki eşik. */
+        .mn-dama{
+          height: 44px;
+          background-color: var(--brand-kagit);
+          background-image: repeating-conic-gradient(
+            var(--brand-bordo) 0% 25%, transparent 0% 50%);
+          background-size: 44px 44px;
+        }
 
-      {/* ── İki kolonlu ana layout ────────────────────────────────── */}
-      <div className="flex flex-1 pt-28">
+        /* ── kategori rayı ── */
+        .mn-ray{
+          display: flex;
+          justify-content: center;
+          gap: 6px;
+          padding: clamp(1.2rem, 3vh, 2rem) 1.9rem 0;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .mn-ray::-webkit-scrollbar{ display: none; }
+        .mn-ray-item{
+          flex: 0 0 auto;
+          width: 132px;
+          padding: 10px 6px 12px;
+          border: none;
+          border-radius: 4px;
+          background: transparent;
+          cursor: pointer;
+          text-align: center;
+          transition: background 220ms ease;
+        }
+        .mn-ray-item img{
+          width: 66px; height: 66px;
+          object-fit: contain;
+          display: block; margin: 0 auto 6px;
+          transition: transform 260ms cubic-bezier(.22,1,.36,1);
+        }
+        /* fotoğrafı olmayan kategori — marka ikon seti, fotoğrafla aynı yuvada */
+        .mn-ray-ikon{
+          width: 66px; height: 66px;
+          display: flex; align-items: center; justify-content: center;
+          margin: 0 auto 6px;
+          color: var(--brand-bordo);
+          transition: transform 260ms cubic-bezier(.22,1,.36,1), color 220ms ease;
+        }
+        .mn-ray-item:hover .mn-ray-ikon{ transform: translateY(-4px) scale(1.06); }
+        .mn-ray-item.on .mn-ray-ikon{ color: var(--brand-white); }
+        .mn-ray-item .ad{
+          font-family: 'Cy Grotesk Grand', 'Archivo Black', sans-serif;
+          font-size: 10.5px; letter-spacing: .09em;
+          color: var(--brand-bordo);
+          transition: color 220ms ease;
+        }
+        .mn-ray-item:hover img{ transform: translateY(-4px) scale(1.06); }
+        .mn-ray-item.on{ background: var(--brand-bordo); }
+        .mn-ray-item.on .ad{ color: var(--brand-white); }
 
-        {/* SOL: Sidebar ─────────────────────────────────────────── */}
-        <aside
-          className="hidden md:flex flex-col justify-center sticky top-0 h-screen px-10 lg:px-14"
-          style={{
-            width: '280px',
-            flexShrink: 0,
-            borderRight: '1px solid rgba(245,245,245,0.07)',
-          }}
-        >
-          {/* Logo / site adı */}
-          <p
-            className="font-bungee text-xs tracking-[0.3em] uppercase mb-12"
-            style={{ color: 'rgba(245,245,245,0.2)' }}
-          >
-            SHO-KU
-          </p>
+        /* ── ortak gövde ── */
+        .mn-govde{
+          max-width: 1100px;
+          margin: 0 auto;
+          /* yan boşluğun tabanı 25px'lik sabit bordo çerçeveden BÜYÜK olmalı —
+             çerçeve içeriğin üstüne çiziliyor, altında kalan yazıyı kırpıyor */
+          padding: clamp(1rem, 3vh, 2rem) clamp(1.9rem, 4vw, 2.2rem) 0;
+        }
 
-          {/* Kategori listesi */}
-          <nav className="flex flex-col gap-1">
-            {MENU.map((cat) => {
-              const isAktif = aktif === cat.id
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => kategoriSec(cat.id)}
-                  className="text-left font-bungee uppercase transition-all duration-300 py-2.5 px-3 rounded-lg tracking-wider"
-                  style={{
-                    fontSize:   isAktif ? '1.05rem' : '0.85rem',
-                    color:      isAktif ? 'var(--color-light)' : 'rgba(245,245,245,0.25)',
-                    background: isAktif ? 'rgba(139,26,26,0.15)' : 'transparent',
-                    borderLeft: isAktif ? '2px solid var(--color-accent)' : '2px solid transparent',
-                    letterSpacing: '0.1em',
-                  }}
-                >
-                  {cat.baslik}
-                </button>
-              )
-            })}
-          </nav>
+        /* ── ÇAPA — satırın dev display elemanı ── */
+        .mn-capa{
+          font-family: 'Cy Grotesk Grand', 'Archivo Black', sans-serif;
+          font-size: clamp(3rem, 6vw, 5.75rem);
+          line-height: .78;
+          letter-spacing: -.04em;
+          color: var(--brand-bordo);
+          flex: 0 0 auto;
+          transition: color 240ms ease, -webkit-text-stroke-color 240ms ease;
+        }
+        .mn-capa.kucuk{ font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: -.02em; }
 
-          {/* Alt dekoratif */}
-          <p
-            className="font-manrope italic text-xs mt-auto"
-            style={{ color: 'rgba(245,245,245,0.15)', lineHeight: 1.7 }}
-          >
-            best bad food<br />in the town
-          </p>
-        </aside>
+        /* ── tam genişlik satırlar ── */
+        .mn-satirlar{ border-top: 2px solid var(--brand-bordo); }
+        .mn-satir{
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: clamp(1rem, 2.5vw, 1.7rem);
+          padding: .6rem clamp(.6rem, 2vw, 1.3rem);
+          min-height: 132px;
+          border-bottom: 2px solid var(--brand-bordo);
+          transition: background 240ms ease;
+        }
+        .mn-satir .mn-capa{ width: 150px; }
+        .mn-urun{
+          width: clamp(112px, 13vw, 150px);
+          flex: 0 0 auto;
+          margin: -1rem 0;
+          transform: rotate(-5deg);
+          filter: drop-shadow(0 10px 18px rgba(21,12,12,.22));
+          transition: transform 320ms cubic-bezier(.22,1,.36,1);
+        }
+        .mn-metin{ flex: 1 1 auto; min-width: 0; }
+        .mn-ana{
+          font-family: 'ITC Avant Garde Gothic Pro', 'Poppins', sans-serif;
+          font-weight: 700; font-size: clamp(.9rem, 1.4vw, 1rem);
+          color: var(--brand-ink); margin: 0;
+          transition: color 240ms ease;
+        }
+        .mn-aciklama{
+          font-family: 'Courier New', Courier, monospace;
+          font-style: italic; font-size: .8rem; line-height: 1.55;
+          color: #6b4a4a; margin: .25rem 0 0;
+          transition: color 240ms ease;
+        }
+        .mn-yaninda{
+          font-family: 'Courier New', Courier, monospace;
+          font-size: .68rem; color: #9b7f7f; margin: .45rem 0 0;
+          transition: color 240ms ease;
+        }
+        .mn-rozet{
+          display: inline-block; vertical-align: 2px; margin-left: .5rem;
+          font-family: 'ITC Avant Garde Gothic Pro', 'Poppins', sans-serif;
+          font-weight: 700; font-size: .5rem; letter-spacing: .14em;
+          background: var(--brand-bordo); color: var(--brand-white);
+          padding: 2px 7px; border-radius: 20px;
+          transition: background 240ms ease, color 240ms ease;
+        }
+        .mn-fiyat{
+          font-family: 'Cy Grotesk Grand', 'Archivo Black', sans-serif;
+          font-size: clamp(1.2rem, 2vw, 1.6rem);
+          color: var(--brand-bordo); flex: 0 0 auto;
+          transition: color 240ms ease;
+        }
 
-        {/* SAĞ: İçerik ───────────────────────────────────────────── */}
-        <main className="flex-1 flex flex-col px-10 sm:px-14 lg:px-20 py-10 overflow-y-auto">
+        /* hover: satır bordoya döner, rakam outline'a düşer, ürün büyür */
+        @media (hover: hover){
+          .mn-satir:hover{ background: var(--brand-bordo); }
+          .mn-satir:hover .mn-capa{
+            color: transparent;
+            -webkit-text-stroke: 2px var(--brand-white);
+          }
+          .mn-satir:hover .mn-ana,
+          .mn-satir:hover .mn-fiyat{ color: var(--brand-white); }
+          .mn-satir:hover .mn-aciklama{ color: rgba(255,255,255,.82); }
+          .mn-satir:hover .mn-yaninda{ color: rgba(255,255,255,.55); }
+          .mn-satir:hover .mn-rozet{
+            background: var(--brand-white); color: var(--brand-bordo);
+          }
+          .mn-satir:hover .mn-urun{ transform: rotate(-5deg) scale(1.14); }
+        }
 
-          {/* Kategori başlığı + büyük faded watermark */}
-          <div className="relative mb-10 overflow-hidden">
-            {/* Watermark */}
-            <span
-              className="absolute -top-6 left-0 font-bungee uppercase leading-none select-none pointer-events-none"
-              style={{
-                fontSize: 'clamp(5rem, 18vw, 14rem)',
-                color:    'rgba(139,26,26,0.06)',
-                letterSpacing: '-0.03em',
-                transition: 'opacity 0.2s',
-                opacity: fade ? 1 : 0,
-              }}
-            >
-              {aktifKategori.baslik}
-            </span>
+        /* ── çok kolon ızgara ── */
+        .mn-izgara{
+          display: grid;
+          grid-template-columns: repeat(var(--kolon), minmax(0, 1fr));
+          gap: 0 clamp(1rem, 3vw, 2rem);
+          border-top: 2px solid var(--brand-bordo);
+        }
+        .mn-hucre{
+          display: flex; align-items: center; gap: .9rem;
+          padding: .9rem .3rem;
+          border-bottom: 2px solid var(--brand-bordo);
+          transition: background 220ms ease;
+        }
+        /* min-width — sabit width DEĞİL: "150₺" gibi üç haneli fiyatlar
+           sabit yuvayı taşırıp ürün adının üstüne biniyordu */
+        .mn-hucre .mn-capa{
+          width: auto;
+          min-width: 92px;
+          font-size: clamp(1.35rem, 2.4vw, 2rem);
+        }
+        .mn-hucre .mn-urun{
+          width: 66px; margin: -.5rem 0;
+          filter: drop-shadow(0 6px 12px rgba(21,12,12,.18));
+        }
+        @media (hover: hover){
+          .mn-hucre:hover{ background: var(--brand-bordo); }
+          .mn-hucre:hover .mn-capa{
+            color: transparent; -webkit-text-stroke: 1.5px var(--brand-white);
+          }
+          .mn-hucre:hover .mn-ana{ color: var(--brand-white); }
+          .mn-hucre:hover .mn-aciklama{ color: rgba(255,255,255,.8); }
+          .mn-hucre:hover .mn-urun{ transform: scale(1.12); }
+        }
 
-            {/* Başlık */}
-            <h2
-              className="relative font-bungee uppercase leading-none"
-              style={{
-                fontSize:      'clamp(2.2rem, 5vw, 4rem)',
-                color:         'var(--color-light)',
-                letterSpacing: '-0.01em',
-                paddingTop:    '0.5rem',
-                transition:    'opacity 0.2s, transform 0.2s',
-                opacity:       fade ? 1 : 0,
-                transform:     fade ? 'translateY(0)' : 'translateY(8px)',
-              }}
-            >
-              {aktifKategori.baslik}
-            </h2>
-          </div>
+        /* ── tek ürünlük bant (tatlı) ── */
+        .mn-bant{
+          position: relative;
+          display: flex; align-items: center;
+          gap: clamp(1rem, 3vw, 2.5rem);
+          background: var(--brand-bordo);
+          padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1.4rem, 4vw, 3rem);
+          overflow: hidden;
+        }
+        .mn-bant-urun{
+          width: clamp(120px, 16vw, 190px); flex: 0 0 auto;
+          transform: rotate(-6deg);
+          filter: drop-shadow(0 14px 26px rgba(0,0,0,.35));
+        }
+        .mn-bant-ad{
+          font-family: 'Cy Grotesk Grand', 'Archivo Black', sans-serif;
+          font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: .85;
+          letter-spacing: -.02em; color: var(--brand-white); margin: 0;
+        }
+        .mn-bant-alt{
+          display: flex; flex-direction: column;
+          border-left: 2px solid rgba(255,255,255,.5);
+          padding-left: clamp(.7rem, 1.6vw, 1.1rem);
+          font-family: 'ITC Avant Garde Gothic Pro', 'Poppins', sans-serif;
+          font-weight: 600; font-size: .72rem; letter-spacing: .1em;
+          color: rgba(255,255,255,.9); line-height: 1.5;
+        }
+        .mn-bant-fiyat{
+          margin-left: auto;
+          font-family: 'Cy Grotesk Grand', 'Archivo Black', sans-serif;
+          font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--brand-white);
+        }
 
-          {/* İçerik */}
-          <div
-            style={{
-              transition: 'opacity 0.2s, transform 0.2s',
-              opacity:    fade ? 1 : 0,
-              transform:  fade ? 'translateY(0)' : 'translateY(10px)',
-              maxWidth:   '760px',
-            }}
-          >
-            {aktifKategori.id === 'sandwiches' && <SandwichListesi urunler={aktifKategori.urunler} />}
-            {aktifKategori.tip === 'extra'      && <ExtraListesi   urunler={aktifKategori.urunler} />}
-            {!['sandwiches', 'extra'].includes(aktifKategori.id) && aktifKategori.tip !== 'extra' && (
-              <StandartListesi urunler={aktifKategori.urunler} />
-            )}
-          </div>
+        /* ══ MOBİL — sahne yeniden kurulur, küçültülmez ══
+           Satır tek sıradan iki sıraya çıkar: üstte çapa + ürün + fiyat,
+           altta tam genişlik metin. Rakam çapa kalır ama satırı yutmaz. */
+        @media (max-width: 767px){
+          .mn-sayfa{ padding-top: 84px; }
+          .mn-dama{ height: 32px; background-size: 32px 32px; }
+          .mn-ray{ justify-content: flex-start; scroll-snap-type: x mandatory; }
+          .mn-ray-item{ width: 104px; scroll-snap-align: center; }
+          .mn-ray-item img,
+          .mn-ray-ikon{ width: 52px; height: 52px; }
 
-          {/* Mobil kategori butonları */}
-          <div className="flex md:hidden flex-wrap gap-2 mt-12 pt-8" style={{ borderTop: '1px solid rgba(245,245,245,0.08)' }}>
-            {MENU.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => kategoriSec(cat.id)}
-                className="font-bungee text-xs uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-300"
-                style={{
-                  background: aktif === cat.id ? 'var(--color-accent)' : 'rgba(245,245,245,0.07)',
-                  color:      aktif === cat.id ? 'var(--color-light)'  : 'rgba(245,245,245,0.4)',
-                  border:     'none',
-                }}
-              >
-                {cat.baslik}
-              </button>
-            ))}
-          </div>
-        </main>
-      </div>
+          .mn-satir{
+            flex-wrap: wrap;
+            align-items: center;
+            min-height: 0;
+            padding: 1rem .4rem 1.2rem;
+            row-gap: .5rem;
+          }
+          .mn-satir .mn-capa{ width: auto; font-size: 3.4rem; }
+          .mn-satir .mn-urun{
+            width: 108px; margin: -.6rem 0 -.6rem auto;
+          }
+          .mn-satir .mn-fiyat{ width: 100%; text-align: right; order: 4; }
+          .mn-metin{ flex: 1 0 100%; order: 3; }
+
+          .mn-izgara{ grid-template-columns: 1fr; }
+
+          .mn-bant{ flex-wrap: wrap; row-gap: .8rem; }
+          .mn-bant-fiyat{ margin-left: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce){
+          .mn-ray-item img, .mn-urun, .mn-capa,
+          .mn-satir, .mn-hucre{ transition-duration: 1ms !important; }
+        }
+      `}</style>
+
+      <main className="mn-sayfa">
+        {/* kağıt zemin → navbar'ın açık tonu */}
+        <Navbar ton="acik" />
+        <div className="mn-dama" aria-hidden="true" />
+
+        <MenuBasligi />
+
+        <KategoriRayi aktif={aktif} sec={setAktif} />
+
+        <div className="mn-govde">
+          {kategori.yerlesim === 'satir' && (
+            <SatirListesi urunler={kategori.urunler} />
+          )}
+          {kategori.yerlesim === 'izgara' && (
+            <IzgaraListesi
+              urunler={kategori.urunler}
+              kolon={kategori.kolon}
+              gorselsiz={kategori.gorselsiz}
+            />
+          )}
+          {kategori.yerlesim === 'bant' && (
+            <UrunBandi urun={kategori.urunler[0]} />
+          )}
+        </div>
+      </main>
 
       <Footer />
-    </div>
+    </>
   )
 }

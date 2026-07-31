@@ -125,14 +125,14 @@ export default function SosyalMedya() {
       {/* Başlık */}
       <div className="text-center mb-10 md:mb-20 px-6">
         <p
-          className="font-manrope text-xs tracking-[0.45em] uppercase mb-5"
+          className="font-body text-xs tracking-[0.45em] uppercase mb-5"
           style={{ color: 'var(--color-accent)' }}
         >
           ✦&nbsp;&nbsp;SOSYAL MEDYA&nbsp;&nbsp;✦
         </p>
 
         <h2
-          className="font-bungee uppercase leading-none"
+          className="font-display uppercase leading-none"
           style={{
             fontSize:      'clamp(2rem, 5.5vw, 5rem)',
             color:         'var(--color-light)',
@@ -146,10 +146,11 @@ export default function SosyalMedya() {
           href="https://www.instagram.com/shokusandwichbar/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 mt-5 font-manrope font-semibold text-xs tracking-[0.28em] uppercase transition-opacity duration-300 hover:opacity-50"
-          style={{ color: 'rgba(245,245,245,0.45)' }}
+          className="inline-flex items-center gap-2 mt-5 font-body font-semibold text-xs tracking-[0.28em] uppercase transition-opacity duration-300 hover:opacity-50"
+          style={{ color: 'rgba(255, 255, 255,0.45)' }}
         >
-          <span>@shokusandwichbar</span>
+          {/* lang="en": Instagram kullanıcı adı — uppercase "İ" üretmemeli */}
+          <span lang="en">@shokusandwichbar</span>
           <span>→</span>
         </a>
       </div>
@@ -195,17 +196,18 @@ export default function SosyalMedya() {
                 onClick={() => !isCenter && setCurrent(i)}
               >
                 {/* Video kart */}
+                {/* kemer-dar: kılavuz s.78'deki cephe kapısının silueti;
+                    dikey 9/16 kartta ölçülü yay kullanılıyor */}
                 <div
-                  className="relative w-full overflow-hidden"
+                  className="relative w-full overflow-hidden kemer-dar"
                   style={{
                     aspectRatio: '9/16',
-                    borderRadius: '14px',
                     boxShadow: isCenter
                       ? '0 24px 60px rgba(0,0,0,0.7)'
                       : '0 4px 20px rgba(0,0,0,0.4)',
                     border: isCenter
-                      ? '1px solid rgba(139,26,26,0.5)'
-                      : '1px solid rgba(245,245,245,0.06)',
+                      ? '1px solid rgba(119,54,54,0.5)'
+                      : '1px solid rgba(255, 255, 255,0.06)',
                   }}
                 >
                   <video
@@ -253,7 +255,7 @@ export default function SosyalMedya() {
               width:           i === activeDot ? '28px' : '6px',
               backgroundColor: i === activeDot
                 ? 'var(--color-accent)'
-                : 'rgba(245,245,245,0.2)',
+                : 'rgba(255, 255, 255,0.2)',
             }}
           />
         ))}

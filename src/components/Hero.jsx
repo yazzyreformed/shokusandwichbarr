@@ -77,7 +77,7 @@ export default function Hero() {
         <div className="pb-8 pl-10 pr-6 sm:pl-14 md:pl-16 lg:pl-20">
 
           <h1
-            className="font-bungee leading-none text-brand-cream uppercase"
+            className="font-display leading-none text-brand-white uppercase"
             style={{
               fontSize:      'clamp(3.2rem, 8.5vw, 7rem)',
               letterSpacing: '-0.01em',
@@ -89,13 +89,13 @@ export default function Hero() {
             <span style={{ display: 'block', whiteSpace: 'nowrap' }}>Town</span>
           </h1>
 
-          <p className="font-manrope text-brand-cream/75 mt-4 mb-8 text-base sm:text-lg tracking-wide max-w-md">
+          <p className="font-body text-brand-white/75 mt-4 mb-8 text-base sm:text-lg tracking-wide max-w-md">
             Crafted hot. Served loud. Built different.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <button
-              className="font-manrope font-semibold text-sm sm:text-base text-brand-dark bg-brand-orange
+              className="font-body font-semibold text-sm sm:text-base text-brand-white bg-brand-bordo
                          px-7 py-3.5 rounded-md tracking-wide shadow-lg
                          transition-all duration-300 hover:scale-105 hover:brightness-110 active:scale-95"
             >
@@ -103,9 +103,9 @@ export default function Hero() {
             </button>
 
             <button
-              className="btn-secondary font-manrope font-semibold text-sm sm:text-base text-brand-cream
+              className="btn-secondary font-body font-semibold text-sm sm:text-base text-brand-white
                          px-7 py-3.5 rounded-md tracking-wide
-                         border border-brand-cream/40 hover:border-brand-cream/70"
+                         border border-brand-white/40 hover:border-brand-white/70"
             >
               Menüyü Gör
             </button>
@@ -131,7 +131,7 @@ export default function Hero() {
                 width:         i === current ? '28px' : '6px',
                 height:        '6px',
                 borderRadius:  '9999px',
-                background:    i === current ? 'var(--color-accent)' : 'rgba(245,245,245,0.35)',
+                background:    i === current ? 'var(--color-accent)' : 'rgba(255, 255, 255,0.35)',
                 border:        'none',
                 cursor:        'pointer',
                 padding:       0,
@@ -142,10 +142,10 @@ export default function Hero() {
 
         {/* Mouse scroll indicator */}
         <div className="flex flex-col items-center gap-2 opacity-60">
-          <div className="w-[22px] h-[36px] rounded-full border border-brand-cream/50 flex justify-center pt-1.5">
-            <div className="scroll-dot w-[4px] h-[8px] rounded-full bg-brand-cream/80" />
+          <div className="w-[22px] h-[36px] rounded-full border border-brand-white/50 flex justify-center pt-1.5">
+            <div className="scroll-dot w-[4px] h-[8px] rounded-full bg-brand-white/80" />
           </div>
-          <div className="w-px h-6 border-l border-dashed border-brand-cream/30" />
+          <div className="w-px h-6 border-l border-dashed border-brand-white/30" />
         </div>
 
       </div>

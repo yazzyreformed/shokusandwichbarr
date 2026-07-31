@@ -46,7 +46,7 @@ export default function Karsilama() {
 
           {/* Eyebrow */}
           <span
-            className="text-xs tracking-[0.4em] uppercase font-manrope"
+            className="text-xs tracking-[0.4em] uppercase font-body"
             style={{ color: 'var(--color-accent)' }}
           >
             ✦ Hakkımızda
@@ -54,7 +54,7 @@ export default function Karsilama() {
 
           {/* Ana başlık */}
           <h2
-            className="font-bungee leading-tight"
+            className="font-display leading-tight"
             style={{
               fontSize: 'clamp(2.6rem, 5.5vw, 4.5rem)',
               color: 'var(--color-light)',
@@ -66,8 +66,8 @@ export default function Karsilama() {
 
           {/* Açıklama */}
           <p
-            className="font-manrope text-base sm:text-lg leading-relaxed max-w-md"
-            style={{ color: 'rgba(245,245,245,0.6)' }}
+            className="font-body text-base sm:text-lg leading-relaxed max-w-md"
+            style={{ color: 'rgba(255, 255, 255,0.6)' }}
           >
             Shokupan ekmeği, el yapımı soslar, 150gr smash köfte. Ankara'da bir ilk.
           </p>
@@ -78,10 +78,11 @@ export default function Karsilama() {
             style={{ background: 'var(--color-accent)', opacity: 0.6 }}
           />
 
-          {/* İtalic alt metin */}
+          {/* Slogan — marka kimliğinin üçüncü fontu: Covered By Your Grace.
+              Font zaten eğik olduğu için synthetic italic uygulanmıyor. */}
           <p
-            className="font-manrope italic text-sm"
-            style={{ color: 'rgba(245,245,245,0.35)', letterSpacing: '0.05em' }}
+            className="font-hand text-lg"
+            style={{ color: 'rgba(255, 255, 255,0.45)', letterSpacing: '0.05em' }}
           >
             best bad food in the town
           </p>
@@ -111,7 +112,7 @@ export default function Karsilama() {
             <div
               className="absolute inset-0"
               style={{
-                background: 'linear-gradient(135deg, rgba(139,69,19,0.08) 0%, transparent 60%)',
+                background: 'linear-gradient(135deg, rgba(119,54,54,0.08) 0%, transparent 60%)',
               }}
             />
           </div>

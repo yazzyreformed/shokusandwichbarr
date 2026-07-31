@@ -1,20 +1,24 @@
 import { Link } from 'react-router-dom'
+import DamaSeridi from './DamaSeridi'
 
 const MAPS_URL = 'https://www.google.com/maps/place/Shoku+Sandwichbar/@39.866529,32.6796048,17z'
 
 export default function Footer() {
   return (
     <>
+    {/* Footer eşiği — tepsi kağıdının dama deseni. Her sayfada aynı kapanış. */}
+    <DamaSeridi yukseklik={36} />
+
     <footer
       className="relative w-full pt-12 pb-7 px-10 sm:px-14 md:px-20"
-      style={{ background: 'var(--color-primary)', borderTop: '1px solid rgba(245,245,245,0.08)' }}
+      style={{ background: 'var(--color-primary)', borderTop: '1px solid rgba(255, 255, 255,0.08)' }}
     >
       <div className="max-w-6xl mx-auto">
 
         {/* Üst: Devasa marka adı */}
         <div className="mb-10">
           <h2
-            className="font-bungee uppercase leading-none"
+            className="font-display uppercase leading-none"
             style={{
               fontSize:      'clamp(2rem, 7vw, 6rem)',
               color:         'var(--color-light)',
@@ -24,8 +28,8 @@ export default function Footer() {
             SHO-KU
           </h2>
           <p
-            className="font-manrope italic mt-2 text-xs"
-            style={{ color: 'rgba(245,245,245,0.4)' }}
+            className="font-hand mt-2 text-base"
+            style={{ color: 'rgba(255, 255, 255,0.5)' }}
           >
             best bad food in the town
           </p>
@@ -36,7 +40,7 @@ export default function Footer() {
 
           {/* Menü linkleri */}
           <div>
-            <p className="font-bungee text-xs tracking-[0.3em] uppercase mb-5" style={{ color: 'var(--color-accent)' }}>
+            <p className="font-display text-xs tracking-[0.3em] uppercase mb-5" style={{ color: 'var(--color-accent)' }}>
               Keşfet
             </p>
             <ul className="flex flex-col gap-3">
@@ -49,8 +53,8 @@ export default function Footer() {
                 <li key={l}>
                   <Link
                     to={to}
-                    className="font-manrope text-sm transition-colors duration-300 hover:text-brand-orange"
-                    style={{ color: 'rgba(245,245,245,0.6)' }}
+                    className="font-body text-sm transition-colors duration-300 hover:text-brand-bordo"
+                    style={{ color: 'rgba(255, 255, 255,0.6)' }}
                   >
                     {l}
                   </Link>
@@ -61,15 +65,15 @@ export default function Footer() {
 
           {/* Adres */}
           <div>
-            <p className="font-bungee text-xs tracking-[0.3em] uppercase mb-5" style={{ color: 'var(--color-accent)' }}>
+            <p className="font-display text-xs tracking-[0.3em] uppercase mb-5" style={{ color: 'var(--color-accent)' }}>
               Adres
             </p>
             <a
               href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-manrope text-sm leading-relaxed transition-colors duration-300 hover:text-brand-orange"
-              style={{ color: 'rgba(245,245,245,0.6)' }}
+              className="font-body text-sm leading-relaxed transition-colors duration-300 hover:text-brand-bordo"
+              style={{ color: 'rgba(255, 255, 255,0.6)' }}
             >
               İç Kapı, Prof. Dr. Ahmet Taner Kışlalı,<br />
               Selçuk Yula Cad No: 25 C No: 24,<br />
@@ -79,10 +83,10 @@ export default function Footer() {
 
           {/* Saatler + sosyal */}
           <div>
-            <p className="font-bungee text-xs tracking-[0.3em] uppercase mb-5" style={{ color: 'var(--color-accent)' }}>
+            <p className="font-display text-xs tracking-[0.3em] uppercase mb-5" style={{ color: 'var(--color-accent)' }}>
               Çalışma Saatleri
             </p>
-            <p className="font-manrope text-sm leading-relaxed mb-5" style={{ color: 'rgba(245,245,245,0.6)' }}>
+            <p className="font-body text-sm leading-relaxed mb-5" style={{ color: 'rgba(255, 255, 255,0.6)' }}>
               Hafta içi · 12:00 — 22:00<br />
               Hafta sonu · 12:00 — 23:00
             </p>
@@ -90,10 +94,11 @@ export default function Footer() {
               href="https://www.instagram.com/shokusandwichbar/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-manrope font-semibold text-xs tracking-[0.2em] uppercase transition-opacity duration-300 hover:opacity-60"
+              className="inline-flex items-center gap-2 font-body font-semibold text-xs tracking-[0.2em] uppercase transition-opacity duration-300 hover:opacity-60"
               style={{ color: 'var(--color-light)' }}
             >
-              @shokusandwichbar →
+              {/* lang="en": Instagram kullanıcı adı — uppercase "İ" üretmemeli */}
+              <span lang="en">@shokusandwichbar</span> →
             </a>
           </div>
         </div>
@@ -101,12 +106,12 @@ export default function Footer() {
         {/* Alt: copyright */}
         <div
           className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3"
-          style={{ borderTop: '1px solid rgba(245,245,245,0.06)' }}
+          style={{ borderTop: '1px solid rgba(255, 255, 255,0.06)' }}
         >
-          <p className="font-manrope text-xs" style={{ color: 'rgba(245,245,245,0.3)' }}>
+          <p className="font-body text-xs" style={{ color: 'rgba(255, 255, 255,0.3)' }}>
             © {new Date().getFullYear()} Shoku Sandwich Bar. Tüm hakları saklıdır.
           </p>
-          <p className="font-manrope text-xs" style={{ color: 'rgba(245,245,245,0.3)' }}>
+          <p className="font-body text-xs" style={{ color: 'rgba(255, 255, 255,0.3)' }}>
             Crafted hot. Served loud. Built different.
           </p>
         </div>
@@ -114,7 +119,7 @@ export default function Footer() {
     </footer>
 
     {/* Çerçeveyi tamamlayan alt bordo bar */}
-    <div style={{ height: '25px', background: '#8B1A1A', width: '100%' }} />
+    <div style={{ height: '25px', background: '#773636', width: '100%' }} />
     </>
   )
 }

@@ -1,13 +1,62 @@
+@import './fonts.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── Global CSS variables ────────────────────────────────────────────── */
+/* ── MARKA DEĞİŞKENLERİ ──────────────────────────────────────────────────
+   Tek kaynak: kurumsal kimlik kılavuzu "Ana Renkler" sayfası.
+   Tailwind token'larının (tailwind.config.js) birebir CSS karşılığı —
+   inline style kullanan yerler bunları okuyor. Bir rengi değiştireceksen
+   iki dosyayı da güncelle.                                              */
 :root {
-  --color-primary: #1a1a1a;
-  --color-accent:  #8B1A1A;
-  --color-light:   #f5f5f5;
-  --color-brown:   #8b4513;
+  /* Ana renkler — kılavuzdan */
+  --brand-bordo: #773636;   /* PANTONE 491 C · RAL 3004 */
+  --brand-grey:  #A7A8AA;   /* PANTONE Cool Grey 6C     */
+  --brand-white: #FFFFFF;   /* CMYK 0.0.0.0             */
+
+  /* Menü sayfasının kağıt zemini. Ürün fotoğraflarının çekim zeminiyle aynı
+     ton — arkaplansız görsellerin sayfaya dikişsiz oturması için. */
+  --brand-kagit: #F7E4DD;
+
+  /* Türetilmiş tonlar — bordo'nun kendi tonundan (hue 0°) üretildi */
+  --brand-ink:     #150C0C;  /* en koyu zemin              */
+  --brand-surface: #1F1212;  /* kart / yükseltilmiş yüzey  */
+  --brand-line:    #2E1B1B;  /* ayırıcı çizgi, kenarlık    */
+  --brand-deep:    #4A2020;  /* bordo koyu varyant         */
+  --brand-light:   #9A4A4A;  /* bordo açık varyant         */
+
+  /* Geriye uyumluluk — eski değişken adları yeni değerlere işaret ediyor */
+  --color-primary: var(--brand-ink);
+  --color-accent:  var(--brand-bordo);
+  --color-light:   var(--brand-white);
+  --color-brown:   var(--brand-grey);
+}
+
+/* Gövde metninin varsayılan fontu — marka fontu (yoksa muadili) */
+body {
+  font-family: 'ITC Avant Garde Gothic Pro', 'Poppins', system-ui, sans-serif;
+  background-color: var(--brand-ink);
+  color: var(--brand-white);
+}
+
+/* ── KEMER ───────────────────────────────────────────────────────────────
+   Kurumsal kimlik kılavuzu s.78 — mağaza cephesi. Paslanmaz çelik yüzeye
+   açılan kapı, üst köşeleri cömertçe yuvarlatılmış, tabanı düz bir kemer.
+   Markanın mekânsal imzası bu form; görsel çerçevelerinde onu kullanıyoruz
+   ki site ile mekân aynı dili konuşsun.
+
+   Kullanım: <div class="kemer"><img …/></div>
+   Oranı çağıran taraf belirler (aspect-ratio ya da yükseklik).              */
+.kemer {
+  overflow: hidden;
+  border-radius: clamp(3rem, 15vw, 8rem) clamp(3rem, 15vw, 8rem) 10px 10px;
+}
+
+/* Dar/dikey kutularda üst yay daha ölçülü olmalı, yoksa görseli yiyor */
+.kemer-dar {
+  overflow: hidden;
+  border-radius: clamp(1.6rem, 7vw, 3.4rem) clamp(1.6rem, 7vw, 3.4rem) 6px 6px;
 }
 
 /* ── Grain animation ─────────────────────────────────────────────────── */
@@ -60,7 +109,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(245, 245, 245, 0.12);
+  background: rgba(255,255,255, 0.12);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s ease;
