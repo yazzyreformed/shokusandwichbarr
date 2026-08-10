@@ -19,4 +19,11 @@ anlatilar/
 component-cekme-kit/
 component-design-kit/
 menu_tasarimi/
+scroll-film-sahnesi/
+sargi-izgarasi/
 *.pdf
+
+# Çalışma ve arşiv klasörleri (repoya girmez)
+tmp/
+_arsiv-kullanilmayan/
+*.png.orig
