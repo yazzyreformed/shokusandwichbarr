@@ -2,13 +2,23 @@
 <html lang="tr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>THE SHO-KU · Modern Sandwich Bar · Ankara</title>
     <meta
       name="description"
       content="Japon mutfağının ikonik ekmeği Shokupan, sokak lezzetleriyle buluştu. El yapımı soslar, 150 gr smash köfte, Ankara Çayyolu. Best bad food in town."
     />
-    <meta name="theme-color" content="#773636" />
+    <meta name="theme-color" content="#7A1F26" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="THE SHO-KU Sandwich Bar" />
+
+    <!--
+      YAYINDAN ÖNCE YAPILACAK TEK ŞEY:
+      Aşağıdaki canonical / og:url / JSON-LD url alanlarındaki
+      https://www.shokusandwichbar.com adresini gerçek alan adıyla değiştir.
+      Aynı adres public/robots.txt ve public/sitemap.xml içinde de geçiyor.
+    -->
+    <link rel="canonical" href="https://www.shokusandwichbar.com/" />
 
     <!--
       AMBLEM — kurumsal kimlik kılavuzu s.13: "Logonun başka bir kullanım şekli,
@@ -18,28 +28,95 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="SHO-KU" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content="THE SHO-KU" />
-    <meta property="og:title" content="THE SHO-KU · Modern Sandwich Bar" />
+    <meta property="og:url" content="https://www.shokusandwichbar.com/" />
+    <meta property="og:title" content="THE SHO-KU · Modern Sandwich Bar · Ankara" />
     <meta
       property="og:description"
       content="Shokupan ekmeği, el yapımı soslar, sokak işi. Best bad food in town."
     />
-    <meta property="og:image" content="/apple-touch-icon.png" />
-    <meta name="twitter:card" content="summary" />
+    <!-- 1200x630 — paylaşım kartlarının beklediği ölçü. summary yerine
+         summary_large_image kullanılıyor, kart artık görseli tam basıyor. -->
+    <meta property="og:image" content="https://www.shokusandwichbar.com/og-gorsel.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Siyah eldivenlerle tutulan pembe turşu suyu bardakları ve tepside shokupan sandviçler"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="THE SHO-KU · Modern Sandwich Bar · Ankara" />
+    <meta
+      name="twitter:description"
+      content="Shokupan ekmeği, el yapımı soslar, sokak işi. Best bad food in town."
+    />
+    <meta name="twitter:image" content="https://www.shokusandwichbar.com/og-gorsel.jpg" />
+
+    <!--
+      YEREL İŞLETME İŞARETLEMESİ — Google'ın işletme kartı, harita sonucu ve
+      "yakınımdaki" aramaları için. Adres, saatler ve koordinatlar sitedeki
+      İletişim sayfası ve footer ile birebir aynı; biri değişirse ikisi de
+      değişmeli, yoksa Google tutarsızlık görüp kartı göstermez.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "THE SHO-KU Sandwich Bar",
+        "url": "https://www.shokusandwichbar.com/",
+        "image": "https://www.shokusandwichbar.com/og-gorsel.jpg",
+        "servesCuisine": ["Sandviç", "Japon", "Street food"],
+        "priceRange": "₺₺",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Prof. Dr. Ahmet Taner Kışlalı Mah., Selçuk Yula Cad. No: 25 C / 24",
+          "addressLocality": "Çankaya",
+          "addressRegion": "Ankara",
+          "postalCode": "06810",
+          "addressCountry": "TR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.866529,
+          "longitude": 32.6796048
+        },
+        "hasMap": "https://www.google.com/maps/place/Shoku+Sandwichbar/@39.866529,32.6796048,17z",
+        "sameAs": ["https://www.instagram.com/shokusandwichbar/"],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "12:00",
+            "closes": "22:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday", "Sunday"],
+            "opens": "12:00",
+            "closes": "23:00"
+          }
+        ],
+        "hasMenu": "https://www.shokusandwichbar.com/menu"
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!--
-      Marka fontları: Cy Grotesk Grand + ITC Avant Garde Gothic Pro (ticari,
-      webfont lisansı gerekiyor) + Covered By Your Grace (Google Fonts).
-      Lisans gelene kadar ilk ikisinin ücretsiz muadilleri yükleniyor:
-      Archivo Black → Cy Grotesk Grand,  Poppins → ITC Avant Garde Gothic Pro.
+      Sitede İKİ font var: Cy Grotesk Grand (başlık/display) ve ITC Avant
+      Garde Gothic Pro (gövde). İkisi de ticari — webfont lisansı gelene
+      kadar ücretsiz muadilleri yükleniyor: Archivo Black → Cy Grotesk Grand,
+      Poppins → ITC Avant Garde Gothic Pro.
+      El yazısı font (Covered By Your Grace) işletme isteğiyle kaldırıldı.
       Detay ve geçiş talimatı: src/fonts.css
     -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Covered+By+Your+Grace&family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
       rel="stylesheet"
     />
   </head>

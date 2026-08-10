@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sunum / deneme sayfaları — navigasyonda yok, aramada da olmasın
+Disallow: /kategori-alternatif
+Disallow: /deneme-component
+
+# YAYINDAN ÖNCE: alan adını gerçek adresle değiştir
+Sitemap: https://www.shokusandwichbar.com/sitemap.xml

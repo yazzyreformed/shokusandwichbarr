@@ -1,0 +1,10 @@
+# Netlify / Cloudflare Pages — tek sayfa uygulaması yönlendirmesi.
+#
+# Site istemci tarafında yönlendiriliyor (react-router). Bu kural olmadan
+# ziyaretçi /menu adresini doğrudan açtığında (yer imi, paylaşılan link,
+# arama sonucu) sunucuda "menu" diye bir dosya olmadığı için 404 döner —
+# uygulama hiç başlamaz. Her adres index.html'e düşürülüp yönlendirmeyi
+# uygulamanın kendisi yapıyor.
+#
+# 200 (301 değil): adres çubuğu değişmiyor, sayfa gerçekten oradaymış gibi açılıyor.
+/*    /index.html   200

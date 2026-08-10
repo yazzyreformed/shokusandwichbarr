@@ -1,0 +1,17 @@
+{
+  "name": "THE SHO-KU · Modern Sandwich Bar",
+  "short_name": "SHO-KU",
+  "description": "Shokupan ekmeği, el yapımı soslar, sokak işi. Ankara Çayyolu.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#150C0C",
+  "theme_color": "#7A1F26",
+  "lang": "tr",
+  "icons": [
+    { "src": "/favicon-32.png",       "sizes": "32x32",   "type": "image/png" },
+    { "src": "/favicon-128.png",      "sizes": "128x128", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/logo-512.jpg",         "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
