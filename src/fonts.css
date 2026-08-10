@@ -1,17 +1,19 @@
 /* ─────────────────────────────────────────────────────────────────────────
    SHOKU — MARKA FONTLARI
 
-   Marka kimliği kılavuzundaki üç font:
+   Sitede İKİ font var:
 
-     1. Cy Grotesk / GRAND            → başlıklar, logo, display
-     2. ITC Avant Garde Gothic Pro    → gövde metni
-     3. Covered By Your Grace         → el yazısı vurgular
+     1. Cy Grotesk / GRAND            → başlıklar, logo, display (ağırlık burada)
+     2. ITC Avant Garde Gothic Pro    → gövde metni, etiket, buton, form
 
-   (1) ve (2) TİCARİ font — ücretsiz bir CDN'den servis edilemez, webfont
-   lisansı gerekir. (3) Google Fonts'ta serbest, index.html'den yükleniyor.
+   Kılavuzdaki üçüncü font (Covered By Your Grace — el yazısı vurgular)
+   işletme isteğiyle siteden tamamen kaldırıldı: sayfalarda çok fazla font
+   çeşidi olduğu geri bildirimi geldi, tipografi Cy Grotesk yoğunluklu
+   iki fonta indirildi. Yeni bir font eklemeden önce bunu hatırla.
 
-   Lisans gelene kadar tailwind.config.js'teki font stack'lerinde ücretsiz
-   muadiller yedek olarak duruyor:
+   İkisi de TİCARİ font — ücretsiz bir CDN'den servis edilemez, webfont
+   lisansı gerekir. Lisans gelene kadar tailwind.config.js'teki font
+   stack'lerinde ücretsiz muadiller yedek olarak duruyor:
 
      Cy Grotesk Grand          → Archivo Black
      ITC Avant Garde Gothic Pro → Poppins
@@ -75,7 +77,10 @@
 ──────────────────────────────────────────────────────────────────────────── */
 
 
-/* ── 3. Covered By Your Grace ─────────────────────────────────────────────
-   Google Fonts'tan yükleniyor (index.html). Kendi dosyanı kullanmak
-   istersen buraya bir @font-face ekleyip index.html'deki linki kaldır.
-──────────────────────────────────────────────────────────────────────────── */
+/* Üçüncü bir font YOK — bkz. dosyanın başındaki not.
+
+   NOT: RollWithReal bölümü bir ara Deacon Black ile geldi, sonra sitenin
+   kendi fontlarına alındı (display + gövde stack'leri). Font dosyası
+   public/fonts/deacon-black.woff2 altında KULLANILMADAN duruyor; hiçbir
+   @font-face onu çağırmıyor, yani tarayıcı indirmiyor. Kimse geri istemezse
+   silinebilir. */

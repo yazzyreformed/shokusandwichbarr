@@ -8,26 +8,33 @@ function Frame() {
   return (
     <div aria-hidden="true" style={{
       position: 'fixed', inset: 0,
-      borderTop: '25px solid #773636',
-      borderLeft: '25px solid #773636',
-      borderRight: '25px solid #773636',
+      borderTop: '25px solid var(--brand-bordo)',
+      borderLeft: '25px solid var(--brand-bordo)',
+      borderRight: '25px solid var(--brand-bordo)',
       zIndex: 9999, pointerEvents: 'none',
     }} />
   )
 }
 
+/*
+  İLETİŞİM — /iletisim
+
+  Sayfa sıcak kağıt tonunda (işletme isteği, 03.08.2026): site geneli koyu, bu
+  sayfa "dark mode" gibi duruyordu. Adres/saat kartı bordo kalıyor —
+  açık sayfada tek renk bloğu olarak gözü doğrudan bilgiye götürüyor.
+*/
 export default function Iletisim() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--color-primary)' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: 'var(--brand-kagit)' }}>
       <Frame />
-      <Navbar />
+      <Navbar ton="acik" />
 
       <main className="flex-1 pt-40 pb-24 px-8 sm:px-12 md:px-16">
         {/* Başlık */}
         <div className="text-center mb-16">
           <p
             className="font-body text-xs tracking-[0.45em] uppercase mb-5"
-            style={{ color: 'var(--color-accent)' }}
+            style={{ color: 'var(--brand-bordo)' }}
           >
             ✦&nbsp;&nbsp;BİZİMLE İLETİŞİME GEÇİN&nbsp;&nbsp;✦
           </p>
@@ -35,11 +42,11 @@ export default function Iletisim() {
             className="font-display uppercase leading-none"
             style={{
               fontSize:      'clamp(2.8rem, 8vw, 6.5rem)',
-              color:         'var(--color-light)',
+              color:         'var(--brand-ink)',
               letterSpacing: '-0.02em',
             }}
           >
-Bize Ulaşın
+            Bize Ulaşın
           </h1>
         </div>
 
@@ -50,12 +57,12 @@ Bize Ulaşın
           <div
             className="rounded-3xl p-10 sm:p-12 flex flex-col justify-center"
             style={{
-              background: 'linear-gradient(150deg, #773636 0%, #4A2020 100%)',
+              background: 'linear-gradient(150deg, var(--brand-bordo) 0%, var(--brand-deep) 100%)',
               minHeight:  '480px',
             }}
           >
             {/* Adres */}
-            <p className="font-display text-xs tracking-[0.3em] uppercase mb-3" style={{ color: 'rgba(255, 255, 255,0.6)' }}>
+            <p className="font-display text-xs tracking-[0.3em] uppercase mb-3" style={{ color: 'rgb(var(--brand-kagit-rgb) / .6)' }}>
               Adres
             </p>
             <p className="font-body text-xl sm:text-2xl leading-snug mb-9" style={{ color: 'var(--color-light)' }}>
@@ -65,7 +72,7 @@ Bize Ulaşın
             </p>
 
             {/* Çalışma saatleri */}
-            <p className="font-display text-xs tracking-[0.3em] uppercase mb-3" style={{ color: 'rgba(255, 255, 255,0.6)' }}>
+            <p className="font-display text-xs tracking-[0.3em] uppercase mb-3" style={{ color: 'rgb(var(--brand-kagit-rgb) / .6)' }}>
               Çalışma Saatleri
             </p>
             <p className="font-body text-lg sm:text-xl leading-relaxed mb-10" style={{ color: 'var(--color-light)' }}>
@@ -85,10 +92,11 @@ Bize Ulaşın
             </a>
           </div>
 
-          {/* SAĞ: Harita kartı */}
+          {/* SAĞ: Harita kartı — açık zeminde kenarlık bordodan, yoksa
+              harita sayfanın içinde yüzüyormuş gibi duruyor */}
           <div
             className="rounded-3xl overflow-hidden"
-            style={{ minHeight: '480px', border: '1px solid rgba(255, 255, 255,0.1)' }}
+            style={{ minHeight: '480px', border: '1px solid rgb(var(--brand-bordo-rgb) / 0.22)' }}
           >
             <iframe
               title="Shoku Sandwich Bar konum"

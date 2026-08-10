@@ -11,20 +11,43 @@
    iki dosyayı da güncelle.                                              */
 :root {
   /* Ana renkler — kılavuzdan */
-  --brand-bordo: #773636;   /* PANTONE 491 C · RAL 3004 */
-  --brand-grey:  #A7A8AA;   /* PANTONE Cool Grey 6C     */
-  --brand-white: #FFFFFF;   /* CMYK 0.0.0.0             */
 
-  /* Menü sayfasının kağıt zemini. Ürün fotoğraflarının çekim zeminiyle aynı
-     ton — arkaplansız görsellerin sayfaya dikişsiz oturması için. */
-  --brand-kagit: #F7E4DD;
+  /* BORDO — EKRAN SÜRÜMÜ.
+     Kılavuzun "Ana Renkler" sayfasındaki baskı değeri #773636 (PANTONE 491 C ·
+     RAL 3004). O değer kağıtta doğru, ekranda soluk/tozlu kalıyordu — özellikle
+     sayfayı saran 25px çerçevede sitenin tamamını griye çekiyordu. Kılavuzun
+     kapak, logo ve ürün sayfalarındaki bordo zaten daha doygun ve koyu bir
+     kırmızı; ekran değeri o sayfalara göre ayarlandı: aynı hue ailesinde,
+     yalnızca doygunluk yukarı (%37 → %59), parlaklık bir tık aşağı.
+     Baskı işleri için referans hep #773636 / PANTONE 491 C — ama SİTEDE o değer
+     hiçbir yerde kullanılmıyor, tek bordo aşağıdaki. */
+  --brand-bordo:     #7A1F26;
+  --brand-bordo-rgb: 122 31 38;   /* rgb(var(--brand-bordo-rgb) / .5) için */
 
-  /* Türetilmiş tonlar — bordo'nun kendi tonundan (hue 0°) üretildi */
+  /* KAĞIT — 06.08.2026'da krem (#F7E4DD) yerine DÜZ BEYAZ oldu (işletme
+     kararı: "krem değil de beyaz"). Önce franchise sayfasında denendi, sonra
+     siteye yayıldı. Site genelindeki bütün açık zeminler ve koyu zemin
+     üstündeki açık metinler bu iki değişkenden besleniyor, tek yerden dönüyor.
+     DİKKAT: eski krem, ürün fotoğraflarının çekim zeminiyle (#F7E4DD) aynıydı;
+     arkaplansız görseller o sayede dikişsiz oturuyordu. Şu an sitede o tür tek
+     görsel /gorsel10.jpg ve onu kullanan UrunVitrini anasayfada değil — geri
+     gelirse görselin zemini beyaza çekilmeli, yoksa krem kutusu görünür. */
+  --brand-grey:     #A7A8AA;   /* PANTONE Cool Grey 6C */
+  --brand-kagit:    #FFFFFF;
+  --brand-kagit-rgb: 255 255 255;
+
+  /* Sitede saf beyaz kullanılmıyor. Eski white/light çağrıları da hero'daki
+     sıcak kağıt tonuna düşsün diye geriye uyumluluk token'ı burada bağlı. */
+  --brand-white: var(--brand-kagit);
+
+  /* Türetilmiş tonlar — bordo'nun kendi tonundan üretildi.
+     Zeminler (ink/surface/line) olduğu gibi duruyor; bordo'nun iki varyantı
+     yeni doygunluğa çekildi, yoksa yanına düştükleri yerde soluk kalıyorlardı. */
   --brand-ink:     #150C0C;  /* en koyu zemin              */
   --brand-surface: #1F1212;  /* kart / yükseltilmiş yüzey  */
   --brand-line:    #2E1B1B;  /* ayırıcı çizgi, kenarlık    */
-  --brand-deep:    #4A2020;  /* bordo koyu varyant         */
-  --brand-light:   #9A4A4A;  /* bordo açık varyant         */
+  --brand-deep:    #4E1017;  /* bordo koyu varyant  (eski #4A2020) */
+  --brand-light:   #A3313A;  /* bordo açık varyant  (eski #9A4A4A) */
 
   /* Geriye uyumluluk — eski değişken adları yeni değerlere işaret ediyor */
   --color-primary: var(--brand-ink);
@@ -39,6 +62,21 @@ body {
   background-color: var(--brand-ink);
   color: var(--brand-white);
 }
+
+/* PDF marka dosyasından çıkarılan gerçek vektör wordmark. SVG maske olarak
+   kullanıldığı için geometri değişmeden bulunduğu bölümün marka rengini alır. */
+.brand-logo {
+  display: block;
+  aspect-ratio: 1688.55 / 669.655;
+  background: currentColor;
+  -webkit-mask: url('/shoku-logo-mask.svg') center / contain no-repeat;
+  mask: url('/shoku-logo-mask.svg') center / contain no-repeat;
+}
+
+/* ── İMLEÇ ───────────────────────────────────────────────────────────────
+   Özel "shaka el" imleci kaldırıldı (işletme isteği) — site sistemin
+   varsayılan imleçlerini kullanıyor. Görsel dosyaları public/ altında
+   duruyor; geri istenirse buraya bir cursor kuralı yazmak yeterli.       */
 
 /* ── KEMER ───────────────────────────────────────────────────────────────
    Kurumsal kimlik kılavuzu s.78 — mağaza cephesi. Paslanmaz çelik yüzeye
@@ -109,7 +147,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(255,255,255, 0.12);
+  background: rgb(var(--brand-kagit-rgb) / 0.12);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s ease;

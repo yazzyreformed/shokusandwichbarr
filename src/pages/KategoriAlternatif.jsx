@@ -1,6 +1,5 @@
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import DamaSeridi from '../components/DamaSeridi'
 import UrunVitrini from '../components/UrunVitrini'
 
 /*
@@ -10,7 +9,7 @@ import UrunVitrini from '../components/UrunVitrini'
   verilmiyor. Tek işi, anasayfadaki OneCikanlar (menü tabelası) bölümüne
   alternatif bir sunum olan UrunVitrini'ni müşteriye tek başına göstermek.
 
-  Yapı: koyu başlık bloğu → dama eşiği → kağıt zeminde vitrin → dönüş linki.
+  Yapı: koyu başlık bloğu → kağıt zeminde vitrin → dönüş linki.
   Onaylanırsa UrunVitrini App.jsx'te OneCikanlar'ın yerine geçer; onaylanmazsa
   bu sayfa ve component silinir — anasayfada hiçbir iz bırakmaz.
 */
@@ -19,9 +18,9 @@ function Cerceve() {
   return (
     <div aria-hidden="true" style={{
       position: 'fixed', inset: 0,
-      borderTop:   '25px solid #773636',
-      borderLeft:  '25px solid #773636',
-      borderRight: '25px solid #773636',
+      borderTop:   '25px solid var(--brand-bordo)',
+      borderLeft:  '25px solid var(--brand-bordo)',
+      borderRight: '25px solid var(--brand-bordo)',
       zIndex: 9999, pointerEvents: 'none',
     }} />
   )
@@ -51,7 +50,7 @@ export default function KategoriAlternatif() {
         }
         .ka-not {
           font-family: 'ITC Avant Garde Gothic Pro', 'Poppins', sans-serif;
-          font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.55);
+          font-size: 14px; line-height: 1.7; color: rgb(var(--brand-kagit-rgb) / .55);
           max-width: 60ch; margin-top: 20px;
         }
         .ka-alt {
@@ -78,9 +77,6 @@ export default function KategoriAlternatif() {
           Görseller şimdilik aynı çekim — ürün başına gerçek fotoğraflar gelince ayrışacak.
         </p>
       </header>
-
-      {/* koyu → kağıt eşiği, anasayfadaki ile aynı geçiş */}
-      <DamaSeridi yukseklik={40} />
 
       <UrunVitrini />
 

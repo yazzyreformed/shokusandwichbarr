@@ -1,35 +1,36 @@
 import { useEffect, useRef } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import DamaSeridi from '../components/DamaSeridi'
 
 /*
   HAKKIMIZDA
 
-  Kaynak: kurumsal kimlik kılavuzu, STRATEJİ bölümü (s.4-8).
-  Ama METİN kılavuzdan alıntı DEĞİL. Kılavuzdaki "Yaramaz / Cesur / Meraklı"
-  gibi sıfatlar markanın kendine ayna tuttuğu iç notlardır; ziyaretçiye
-  "biz cesuruz" diye söylemek o enerjiyi taşımaz, sadece iddia eder.
-  Burada aynı enerji tutum olarak yazıldı: kısa cümle, iddiasını kanıtla
-  destekleyen ton, hafif sırıtan bir özgüven.
+  06.08.2026 — Sayfa BAŞTAN yazıldı. Tek kaynak: işletmenin gönderdiği marka
+  metni (dört paragraf: aile geleneği · "Yaramaz Çocuk" arketipi · Shokupan
+  füzyonu · premium yaklaşım). Önceki sürüm kurumsal kimlik kılavuzundan
+  yorumlanmış serbest bir metindi; artık hiçbir cümle uydurulmuyor, hepsi o
+  metnin kendi ifadeleri — yalnızca bölümlere dağıtıldı ve akış için kısaltıldı.
 
-  Kılavuzdan kök alan başlıklar:
-    01  gelenek → yeni nesil yorumu              (Marka Fikri)
-    ——  sıradanı tekrar etmeme                    (Değer: Yenilikçilik)
-    02  Shokupan × street food füzyonu            (Çıkış Noktası / Cesaret)
-    03  kendi sosları, malzeme kalitesi           (Değer: Kalite)
-    04  hızlı tüketilen değil, keşfedilen marka   (Premium yaklaşım)
+  Bölüm sayısı işletme isteğiyle DÖRTTEN ÜÇE indirildi. Dördüncü başlığın
+  konusu (marka karakteri) ayrı bir bölüm olmaktan çıkıp 01'in ikinci
+  paragrafına ve ortadaki bordo banda taşındı:
+
+    01  aile geleneği → yeni neslin bakışı + "Yaramaz Çocuk" karakteri
+    ——  bant: mevcutla yetinmeme / sokak lezzetlerine imza
+    02  Shokupan × modern street food füzyonu
+    03  sos, kalite, sunum → keşfedilen marka
 
   Görsel çerçeveler kemer formunda — kılavuz s.78'deki cephe kapısının silueti.
+  (Çıkan bölümün görseli /images/2.jpg kullanılmıyor artık; dosya duruyor.)
 */
 
 function Frame() {
   return (
     <div aria-hidden="true" style={{
       position: 'fixed', inset: 0,
-      borderTop: '25px solid #773636',
-      borderLeft: '25px solid #773636',
-      borderRight: '25px solid #773636',
+      borderTop: '25px solid var(--brand-bordo)',
+      borderLeft: '25px solid var(--brand-bordo)',
+      borderRight: '25px solid var(--brand-bordo)',
       zIndex: 9999, pointerEvents: 'none',
     }} />
   )
@@ -87,9 +88,15 @@ function Bolum({ no, etiket, baslik, gorsel, alt, ters = false, children }) {
 
 export default function Hakkimizda() {
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip" style={{ background: 'var(--brand-ink)' }}>
+    /* Zemin 06.08.2026'da KOYU'dan beyaza döndü (işletme kararı: site geneli
+       krem yerine düz beyaz). Zemin dönünce sayfadaki bütün metin renkleri de
+       ters çevrildi: başlıklar bordo, gövde metni koyu mürekkep tonu. Navbar da
+       "koyu" tondan "acik" tona geçti, yoksa soluk beyaz linkleri beyaz zeminde
+       kayboluyordu. Bordo tutum bandı ve koyu footer olduğu gibi duruyor —
+       sayfanın nefes noktaları onlar. */
+    <div className="min-h-screen flex flex-col overflow-x-clip" style={{ background: 'var(--brand-kagit)' }}>
       <Frame />
-      <Navbar />
+      <Navbar ton="acik" />
 
       <style>{`
         .hk-eyebrow{
@@ -100,14 +107,14 @@ export default function Hakkimizda() {
         .hk-h2{
           font-family: 'Cy Grotesk Grand','Archivo Black',sans-serif;
           font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: 1.04;
-          letter-spacing: -.015em; color: var(--brand-white); margin: 0;
+          letter-spacing: -.015em; color: var(--brand-bordo); margin: 0;
         }
         .hk-p{
           font-family: 'ITC Avant Garde Gothic Pro','Poppins',sans-serif;
           font-size: clamp(.95rem, 1.2vw, 1.08rem); line-height: 1.78;
-          color: rgba(255,255,255,.62); max-width: 540px; margin: 0;
+          color: rgba(21,12,12,.68); max-width: 540px; margin: 0;
         }
-        .hk-p strong{ color: var(--brand-white); font-weight: 600; }
+        .hk-p strong{ color: var(--brand-ink); font-weight: 600; }
 
         /* Kemer formunun kendisi index.css'teki .kemer sınıfında;
            burada yalnız bu sayfaya özel oran ve gölge. */
@@ -115,7 +122,7 @@ export default function Hakkimizda() {
           position: relative;
           width: 100%;
           aspect-ratio: 4/5;
-          box-shadow: 0 32px 80px rgba(0,0,0,.55);
+          box-shadow: 0 32px 80px rgb(var(--brand-bordo-rgb) / .3);
         }
 
         /* Tutum bandı — tam genişlik bordo, tek cümle */
@@ -141,92 +148,77 @@ export default function Hakkimizda() {
         <p className="hk-eyebrow mb-5">✦&nbsp;&nbsp;Hikayemiz&nbsp;&nbsp;✦</p>
         <h1
           className="font-display uppercase leading-none"
-          style={{ fontSize: 'clamp(3rem, 9vw, 7rem)', color: 'var(--brand-white)', letterSpacing: '-0.02em' }}
+          style={{ fontSize: 'clamp(3rem, 9vw, 7rem)', color: 'var(--brand-bordo)', letterSpacing: '-0.02em' }}
         >
           Hakkımızda
         </h1>
-        <p className="font-hand mt-5" style={{ fontSize: 'clamp(1.1rem,2.4vw,1.7rem)', color: 'rgba(255,255,255,.5)' }}>
+        {/* lang="en": belge lang="tr", uppercase küçük "i"yi "İ" yapıyor */}
+        <p className="font-body uppercase mt-5" lang="en" style={{ fontSize: 'clamp(.7rem,1.2vw,.85rem)', letterSpacing: '.28em', color: 'rgba(21,12,12,.45)' }}>
           best bad food in town
         </p>
       </header>
-
-      <DamaSeridi yukseklik={36} />
 
       {/* ── 01 ────────────────────────────────────────────────────── */}
       <Bolum
         no="01"
         etiket="Nereden geldik"
-        baslik={<>Aile tarifi,<br />yeni nesil kafası.</>}
+        baslik={<>Aile geleneği,<br />yeni neslin bakışıyla.</>}
         gorsel="/images/sef-mutfak.jpg"
         alt="THE SHO-KU mutfağında hazırlık"
       >
         <p className="hk-p">
-          Bu iş yıllar önce bir mutfakta başladı. Elimize geçen tarifleri aynen tekrarlayabilirdik;
-          kolayı oydu. Onun yerine tecrübeyi aldık, gerisini kendimize göre kurduk.
+          <strong>THE SHO-KU</strong>, kökleri yıllara dayanan bir aile geleneğini yeni neslin
+          bakış açısıyla yeniden yorumlayan bir street food markası. Gelenekten aldığı tecrübeyi
+          yenilikçi yaklaşımıyla birleştirerek <strong>sıradanın ötesinde</strong> bir yeme-içme
+          deneyimi sunmayı hedefliyor.
         </p>
         <p className="hk-p">
-          Ortaya çıkan şey ne tam eskisi ne de bambaşka bir şey. <strong>Tanıdık geliyor —
-          ama daha önce böylesini yemediniz.</strong>
+          Markanın merkezinde <strong>“Yaramaz Çocuk” arketipi</strong> var: sürekli araştıran,
+          deneyen, kuralları sorgulayan ve daha iyisini arayan bir yapı. Cesur fikirleri benimser,
+          alışılmış kalıpları kırar.
         </p>
       </Bolum>
 
       {/* ── Tutum bandı ───────────────────────────────────────────── */}
       <div className="hk-bant">
-        <p>Sıradanı tekrar etmek en kolayı. Biz her seferinde zorunu seçiyoruz.</p>
+        <p>Hiçbir zaman mevcutla yetinmez, sokak lezzetlerine kendi imzasını atar.</p>
       </div>
 
       {/* ── 02 ────────────────────────────────────────────────────── */}
       <Bolum
         no="02"
-        etiket="Ekmeğimiz"
-        baslik={<>Japonya'dan aldık,<br />sokağa indirdik.</>}
+        etiket="Çıkış noktamız"
+        baslik={<>Shokupan,<br />sokakla buluştu.</>}
         gorsel="/images/ekmek.jpg"
         alt="Shokupan — Japon süt ekmeği"
         ters
       >
         <p className="hk-p">
-          <strong>Shokupan</strong>, Japon mutfağının en sabırlı ekmeği. Sütlü, ipeksi, acele
-          kaldırmayan bir şey. Biz onu alıp bambaşka bir yere götürdük.
+          THE SHO-KU'nun çıkış noktası, Japon mutfağının ikonik ekmeği olan{' '}
+          <strong>Shokupan</strong>'ı modern street food kültürüyle buluşturmak.
         </p>
         <p className="hk-p">
-          İçine 150 gramlık köfte, kendi tezgâhımızda çıkan sos ve fazlasıyla ateş koyduk.
-          Kimse ekmeği böyle kullanmıyordu. Zaten tam o yüzden denedik.
+          Bu özgün füzyon yaklaşımı sayesinde ortaya <strong>hem tanıdık hem de sıra dışı</strong>{' '}
+          bir lezzet deneyimi çıkıyor.
         </p>
       </Bolum>
 
       {/* ── 03 ────────────────────────────────────────────────────── */}
       <Bolum
         no="03"
-        etiket="Sosumuz"
-        baslik={<>Sosu satın<br />almıyoruz.</>}
+        etiket="Farkımız"
+        baslik={<>Hızlı tüketilen değil,<br />keşfedilen.</>}
         gorsel="/images/1.jpg"
-        alt="El yapımı soslar"
+        alt="Tepside servis edilen sandviç ve el yapımı soslar"
       >
         <p className="hk-p">
-          Aioli, sriracha, chili confit, ballı hardal — hepsi burada, sıfırdan çıkıyor.
+          Markayı diğer street food markalarından ayıran en önemli unsur yalnızca ekmeği değil:
+          kendine özel geliştirilen sosları, yüksek ürün kalitesi, özenli sunumu ve her detayında
+          hissedilen <strong>premium yaklaşımı</strong>.
         </p>
         <p className="hk-p">
-          Vasat malzemeyi bol sosla kapatmak eski bir numaradır. Biz tersini yapıyoruz:
-          <strong> iyi malzemenin üstüne ona layık bir sos.</strong> O kadar.
-        </p>
-      </Bolum>
-
-      {/* ── 04 ────────────────────────────────────────────────────── */}
-      <Bolum
-        no="04"
-        etiket="Duruşumuz"
-        baslik={<>Hızlı,<br />ama aceleye gelmez.</>}
-        gorsel="/images/2.jpg"
-        alt="Tepside servis"
-        ters
-      >
-        <p className="hk-p">
-          Street food deyince ayaküstü atıştırılan bir şey akla gelir. Bizde öyle olmuyor.
-          Tepsi geliyor, dama kağıdı yerinde, her parça düşünülmüş.
-        </p>
-        <p className="hk-p">
-          Karnınızı doyurup çıkmanız için değil; <strong>bir daha gelmek için sebep bulmanız
-          için</strong> uğraşıyoruz.
+          Hedef, hızlı tüketilen bir ürün olmak değil; <strong>keşfedilen ve tekrar tekrar
+          deneyimlenmek istenen</strong> bir marka olmak.
         </p>
       </Bolum>
 

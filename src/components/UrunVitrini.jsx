@@ -21,6 +21,9 @@ import { useState } from 'react'
    · Kaynağın Kunst fontları → marka font stack'i (display + body).
 
   GÖRSEL: üç ürün de şimdilik /gorsel10.jpg (menu_tasarimi/Gorsel10.jpg).
+  DİKKAT (06.08.2026): o görselin zemini krem (#F7E4DD) ve sitenin kağıt tonu
+  artık DÜZ BEYAZ. Bu bölüm bir yerde kullanılacaksa görselin zemini beyaza
+  çekilmeli, yoksa fotoğrafın krem kutusu zeminin üstünde görünür.
   Ürün başına gerçek çekim gelince URUNLER[].gorsel alanları ayrışacak.
 */
 
@@ -179,20 +182,30 @@ export default function UrunVitrini() {
 
         .uv-kart { cursor: pointer; outline: none; }
 
+        /* Kaynakta object-fit:cover — burger PNG'leri kareyi dolduruyordu ve etiket
+           görselin üstünde yaşıyordu. Bizim çekimde sandviç kareyi taşırıp ürün adını
+           yutuyordu; contain + alttan cömert padding ile görsel küçültüldü, altta
+           etikete ait temiz bir kağıt şeridi kaldı. */
         .uv-foto {
           position: absolute;
           inset: 0;
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          box-sizing: border-box;
+          padding: clamp(1rem, 2.4vw, 2.6rem)
+                   clamp(1rem, 2.4vw, 2.6rem)
+                   clamp(5rem, 9vw, 9.5rem);
+          object-fit: contain;
           transform: scale(1);
+          /* merkez değil biraz yukarısı — büyürken etiketin üstüne inmesin */
+          transform-origin: 50% 42%;
           transition: transform 300ms ease-in-out;
           will-change: transform;
           user-select: none;
         }
         .uv-kart:hover .uv-foto,
         .uv-kart:focus-visible .uv-foto,
-        .uv-foto.aktif { transform: scale(1.25); }
+        .uv-foto.aktif { transform: scale(1.08); }
 
         .uv-etiket {
           position: absolute;

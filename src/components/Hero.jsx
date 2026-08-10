@@ -1,154 +1,172 @@
-import { useEffect, useRef, useState } from 'react'
+import useMedya from '../lib/useMedya'
 
-const SLIDES = ['/hero.jpg', '/hero2.jpg', '/hero3.jpg']
-const INTERVAL = 4000   // ms per slide
-const DURATION = 1000   // crossfade duration (ms) — keep in sync with CSS transition
+/*
+  HERO — masaüstünde üst marka alanı ve alt fotoğraf ayrı katmanlardır.
+  Alt katmanda onaylanan /hero-final.jpg aynı ölçü ve konumda tutulur; görselin
+  yalnızca fotoğraf bölümü görünür. Üstte gerçek vektör logo beyaz zemindedir.
+
+  Mobilde yatay kompozisyonun marka adını kırpmaması için gerçek vektör logo
+  ile özgün dikey /hero-tursu.jpg ayrı bir düzen olarak gösterilir.
+  CTA şimdilik yoktur.
+
+  10.08.2026 — iki düzen eskiden de DOM'da birlikte duruyordu, görünmeyeni
+  CSS ile gizleniyordu. Gizli <img> de indirildiği için her ziyaretçi iki
+  hero görselini birden çekiyordu; artık yalnızca eşleşen dal render ediliyor
+  (bkz. src/lib/useMedya.js). CSS'teki media query'ler yedek olarak duruyor.
+*/
 
 export default function Hero() {
-  const [current, setCurrent] = useState(0)
-  const [prev, setPrev]       = useState(null)
-  const timerRef              = useRef(null)
-
-  const goTo = (idx) => {
-    setCurrent((c) => {
-      setPrev(c)
-      return idx
-    })
-  }
-
-  /* Auto-advance */
-  useEffect(() => {
-    timerRef.current = setInterval(() => {
-      goTo((current + 1) % SLIDES.length)
-    }, INTERVAL)
-    return () => clearInterval(timerRef.current)
-  }, [current])
-
-  /* Clear "prev" after crossfade completes */
-  useEffect(() => {
-    if (prev === null) return
-    const t = setTimeout(() => setPrev(null), DURATION)
-    return () => clearTimeout(t)
-  }, [prev])
+  const mobil = useMedya('(max-width: 700px)')
 
   return (
-    <section className="grain relative w-full h-screen min-h-[600px] flex flex-col overflow-hidden">
+    <section className="editorial-hero grain" aria-label="Shoku Sandwich Bar giriş">
+      <style>{`
+        .editorial-hero {
+          --eh-final-y: clamp(22px, 2.5vh, 32px);
+          position: relative;
+          height: 100svh;
+          min-height: 600px;
+          overflow: hidden;
+          isolation: isolate;
+          background: var(--brand-kagit);
+        }
 
-      {/* ── Background slides ───────────────────────────────────────── */}
-      {SLIDES.map((src, i) => {
-        const isActive = i === current
-        const isPrev   = i === prev
-        return (
-          <div
-            key={src}
-            className="absolute inset-0 w-full h-full"
-            style={{
-              backgroundImage:    `url('${src}')`,
-              backgroundSize:     'cover',
-              backgroundPosition: '62% center',
-              backgroundRepeat:   'no-repeat',
-              opacity:            isActive ? 1 : isPrev ? 1 : 0,
-              zIndex:             isActive ? 1 : isPrev ? 0 : -1,
-              transition:         isActive
-                ? `opacity ${DURATION}ms ease`
-                : isPrev
-                  ? 'none'
-                  : 'none',
-            }}
+        /* ── MASAÜSTÜ · ayrı marka alanı + değişmeyen alt fotoğraf ── */
+        .eh-final-desktop {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 50% 50%;
+          transform: translateY(var(--eh-final-y));
+          clip-path: inset(46% 0 0 0);
+        }
+        .eh-desktop-marka {
+          position: absolute;
+          z-index: 1;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: calc(46% + var(--eh-final-y));
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: clamp(92px, 11vh, 128px) 2rem clamp(18px, 3vh, 34px);
+          background: #fff;
+          color: var(--brand-bordo);
+        }
+        .eh-desktop-logo {
+          width: min(52vw, 850px);
+        }
+        /* Müşterinin istediği düz geçiş çizgisi, görseldeki birleşime oturur. */
+        .eh-final-gecis {
+          position: absolute;
+          z-index: 2;
+          top: calc(46% + var(--eh-final-y));
+          left: 0;
+          right: 0;
+          height: clamp(10px, .75vw, 14px);
+          transform: translateY(-50%);
+          background: var(--brand-bordo);
+          pointer-events: none;
+        }
+
+        /* ── MOBİL · gerçek logo + özgün dikey fotoğraf ─────────── */
+        .eh-mobile {
+          display: none;
+          width: 100%;
+          height: 100%;
+          flex-direction: column;
+        }
+        .eh-mobile-marka {
+          flex: 0 0 36svh;
+          min-height: 250px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 82px 1.25rem .75rem;
+          background: var(--brand-kagit);
+          color: var(--brand-bordo);
+        }
+        .eh-mobile-title {
+          width: min(88vw, 540px);
+          margin: 0;
+        }
+        .eh-mobile-logo { width: 100%; }
+        .eh-mobile-gecis {
+          flex: 0 0 10px;
+          background: var(--brand-bordo);
+        }
+        .eh-mobile-foto-alan {
+          flex: 1 1 auto;
+          min-height: 0;
+          overflow: hidden;
+          background: #110f0e;
+        }
+        .eh-mobile-foto {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 50% 46%;
+        }
+
+        @media (max-width: 700px) {
+          .eh-final-desktop,
+          .eh-final-gecis,
+          .eh-desktop-marka { display: none; }
+          .eh-mobile { display: flex; }
+        }
+      `}</style>
+
+      <h1 className="sr-only">The Sho-ku</h1>
+
+      {!mobil && (
+        <>
+          <div className="eh-desktop-marka" aria-hidden="true">
+            <span className="brand-logo eh-desktop-logo" />
+          </div>
+
+          {/* fetchpriority küçük harf: React 18 camelCase yazımı tanımıyor,
+              niteliği DOM'a hiç basmıyordu — LCP ipucu boşa gidiyordu. */}
+          <img
+            className="eh-final-desktop"
+            src="/hero-final.jpg"
+            alt="Siyah eldivenlerle tutulan pembe turşu suyu bardakları ve tepside shokupan sandviçler"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+            decoding="async"
           />
-        )
-      })}
+          <div className="eh-final-gecis" aria-hidden="true" />
+        </>
+      )}
 
-      {/* ── Cinematic overlay ──────────────────────────────────────── */}
-      <div
-        className="absolute inset-0"
-        style={{
-          zIndex: 2,
-          background: [
-            'radial-gradient(ellipse at 70% 50%, transparent 30%, rgba(10,8,6,0.72) 100%)',
-            'linear-gradient(to top,   rgba(10,8,6,0.82) 0%, rgba(10,8,6,0.12) 55%, transparent 100%)',
-            'linear-gradient(to right, rgba(10,8,6,0.45) 0%, transparent 60%)',
-          ].join(', '),
-        }}
-      />
-
-      {/* ── Hero content — bottom left ─────────────────────────────── */}
-      <div className="relative flex-1 flex items-end justify-start" style={{ zIndex: 10 }}>
-        <div className="pb-8 pl-10 pr-6 sm:pl-14 md:pl-16 lg:pl-20">
-
-          <h1
-            className="font-display leading-none text-brand-white uppercase"
-            style={{
-              fontSize:      'clamp(3.2rem, 8.5vw, 7rem)',
-              letterSpacing: '-0.01em',
-              textShadow:    '0 2px 8px rgba(0,0,0,0.55), 0 6px 24px rgba(0,0,0,0.35)',
-            }}
-          >
-            <span style={{ display: 'block', whiteSpace: 'nowrap' }}>Best Bad Food</span>
-            <span style={{ display: 'block', whiteSpace: 'nowrap' }}>In The</span>
-            <span style={{ display: 'block', whiteSpace: 'nowrap' }}>Town</span>
-          </h1>
-
-          <p className="font-body text-brand-white/75 mt-4 mb-8 text-base sm:text-lg tracking-wide max-w-md">
-            Crafted hot. Served loud. Built different.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <button
-              className="font-body font-semibold text-sm sm:text-base text-brand-white bg-brand-bordo
-                         px-7 py-3.5 rounded-md tracking-wide shadow-lg
-                         transition-all duration-300 hover:scale-105 hover:brightness-110 active:scale-95"
-            >
-              Sipariş Ver
-            </button>
-
-            <button
-              className="btn-secondary font-body font-semibold text-sm sm:text-base text-brand-white
-                         px-7 py-3.5 rounded-md tracking-wide
-                         border border-brand-white/40 hover:border-brand-white/70"
-            >
-              Menüyü Gör
-            </button>
+      {mobil && (
+        <div className="eh-mobile">
+          <div className="eh-mobile-marka">
+            <div className="eh-mobile-title" aria-hidden="true">
+              <span className="brand-logo eh-mobile-logo" />
+            </div>
           </div>
-        </div>
-      </div>
-
-      {/* ── Slide dots + scroll indicator — bottom center ──────────── */}
-      <div className="relative w-full flex flex-col items-center gap-3 pb-6" style={{ zIndex: 10 }}>
-
-        {/* Dot indicators */}
-        <div className="flex items-center gap-2">
-          {SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => {
-                clearInterval(timerRef.current)
-                goTo(i)
-              }}
-              aria-label={`Slayt ${i + 1}`}
-              className="transition-all duration-300"
-              style={{
-                width:         i === current ? '28px' : '6px',
-                height:        '6px',
-                borderRadius:  '9999px',
-                background:    i === current ? 'var(--color-accent)' : 'rgba(255, 255, 255,0.35)',
-                border:        'none',
-                cursor:        'pointer',
-                padding:       0,
-              }}
+          <div className="eh-mobile-gecis" aria-hidden="true" />
+          <div className="eh-mobile-foto-alan">
+            {/* Ölçüler görselin gerçek boyutu: 2160x2700 idi, optimizasyonda
+                1620x2026'ya indirildi. Yanlış değer layout'u kaydırmıyordu
+                (en-boy oranı aynı) ama artık doğrusu yazılı. */}
+            <img
+              className="eh-mobile-foto"
+              src="/hero-tursu.jpg"
+              alt="Siyah eldivenlerle tutulan pembe turşu suyu bardakları; tepside shokupan sandviç ve içecek"
+              width="1620"
+              height="2026"
+              fetchpriority="high"
+              decoding="async"
             />
-          ))}
-        </div>
-
-        {/* Mouse scroll indicator */}
-        <div className="flex flex-col items-center gap-2 opacity-60">
-          <div className="w-[22px] h-[36px] rounded-full border border-brand-white/50 flex justify-center pt-1.5">
-            <div className="scroll-dot w-[4px] h-[8px] rounded-full bg-brand-white/80" />
           </div>
-          <div className="w-px h-6 border-l border-dashed border-brand-white/30" />
         </div>
-
-      </div>
+      )}
     </section>
   )
 }

@@ -7,15 +7,15 @@ import { useEffect, useRef } from 'react'
   görsel metinden daha uzun olduğu için aynı yüzde daha çok piksel kayar → aralarında drift.
 
   VİBE UYARLAMASI:
-   · Açık yeşil zemin → marka BORDOSU (#773636). Sayfayı saran çerçevenin rengi; krem
+   · Açık yeşil zemin → marka BORDOSU (--brand-bordo). Sayfayı saran çerçevenin rengi; krem
      kategoriler ile koyu sosyal medya bölümü arasında geçişi bu taşıyor.
    · Font ağırlık merdiveni (700/600/500/400) display fontunda yok — derinliği OPAKLIK taşıyor:
      öndeki satırlar tam krem, arkadakiler %48. Katman hissi korunuyor.
    · İçerik: markanın sloganı "BEST BAD FOOD" + ortada mutfak videosu (/sonkisim.mp4).
 */
 
-const BORDO = '#773636'
-const KREM  = '#FFFFFF'
+const BORDO = 'var(--brand-bordo)'
+const KREM  = 'var(--brand-kagit)'  /* 06.08.2026: krem → düz beyaz, token'dan */
 
 /* z: 20 = görselin önünde, 0 = arkasında */
 const SATIRLAR = [
@@ -26,7 +26,40 @@ const SATIRLAR = [
 ]
 
 export default function ShokupanSeridi() {
-  const wrapRef = useRef(null)
+  const wrapRef  = useRef(null)
+  const videoRef = useRef(null)
+
+  /*
+    Video görünürlüğe bağlı oynatılır. Tarayıcılar ekran dışındaki sessiz
+    autoplay videolarını güç tasarrufu için duraklatıyor ve geri sardığında
+    her zaman kendiliğinden devam ettirmiyor — bölüm ekrana girdiğinde
+    donmuş (dolayısıyla "siyah kutu" gibi duran) bir kare kalıyordu.
+  */
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+
+    let ekranda = false
+    const oynat = () => { v.play().catch(() => {}) }
+
+    const gozlemci = new IntersectionObserver(
+      ([giris]) => {
+        ekranda = giris.isIntersecting
+        ekranda ? oynat() : v.pause()
+      },
+      { threshold: 0.01 },
+    )
+    gozlemci.observe(v)
+
+    /* sekme geri gelince — ama yalnızca bölüm hâlâ ekrandaysa — devam etsin */
+    const gorunurluk = () => { if (!document.hidden && ekranda) oynat() }
+    document.addEventListener('visibilitychange', gorunurluk)
+
+    return () => {
+      gozlemci.disconnect()
+      document.removeEventListener('visibilitychange', gorunurluk)
+    }
+  }, [])
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -73,7 +106,7 @@ export default function ShokupanSeridi() {
           position: relative;
           background: ${BORDO};
           color: ${KREM};
-          padding: clamp(3.5rem, 7vh, 7rem) 0 clamp(5rem, 10vh, 9rem);
+          padding: clamp(1.5rem, 3vh, 2.5rem) 0 clamp(4rem, 8vh, 7rem);
           overflow: clip;
           text-align: center;
         }
@@ -88,8 +121,8 @@ export default function ShokupanSeridi() {
           font-size: 11px;
           letter-spacing: .45em;
           text-transform: uppercase;
-          color: rgba(255, 255, 255,.62);
-          margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+          color: rgb(var(--brand-kagit-rgb) / .62);
+          margin: 0 0 clamp(1rem, 2.5vw, 2rem);
         }
 
         .sh-sarmal{
@@ -136,7 +169,14 @@ export default function ShokupanSeridi() {
           width: 100%; height: 100%;
           object-fit: cover;
           display: block;
-          background: #150C0C;
+          /* fallback rengi siyah değil BORDO: kare boyanmasa bile bölümün
+             içinde siyah bir delik gibi durmasın */
+          background: ${BORDO};
+          /* kendi katmanına alınmış video, clip'lenmiş + transform'lu ata
+             içinde macOS'ta boyanmayıp siyah kalabiliyor; kendi 3B katmanını
+             zorlamak bunu düzeltiyor */
+          transform: translateZ(0);
+          backface-visibility: hidden;
         }
 
         @media (max-width: 767px){
@@ -163,7 +203,19 @@ export default function ShokupanSeridi() {
 
           <div className="sh-gorsel-alan" aria-hidden="true">
             <div className="sh-gorsel">
-              <video autoPlay muted loop playsInline>
+              {/* preload="auto" idi: video sayfanın çok altındayken bile
+                  tamamen (2 MB) iniyordu. "metadata" ile açılışta yalnızca
+                  başlık okunuyor, görüntüyü poster karşılıyor, gövde de
+                  autoPlay görünür alana girince geliyor. */}
+              <video
+                ref={videoRef}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/sonkisim-poster.jpg"
+              >
                 <source src="/sonkisim.mp4" type="video/mp4" />
               </video>
             </div>
