@@ -21,9 +21,9 @@
 
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || ''
 
-/* Müşteriden gerçek adres gelince .env'ye yaz — burası yalnız yedek. */
+/* İşletmenin verdiği adres (11.08.2026). Değişirse .env'den ez. */
 export const ALICI_EPOSTA =
-  import.meta.env.VITE_FRANCHISE_EPOSTA || 'franchise@shokusandwichbar.com'
+  import.meta.env.VITE_FRANCHISE_EPOSTA || 'shokuinfo@gmail.com'
 
 /* Mail gövdesi: "Etiket: değer" satırları. Boş alanlar düşer. */
 function duzMetin(alanlar, veri) {
