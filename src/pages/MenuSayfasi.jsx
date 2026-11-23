@@ -12,10 +12,10 @@ import MenuBasligi from '../components/MenuBasligi'
   SANDVİÇ KALEMİ BASILI MENÜNÜN DİZİLİMİNİ BİREBİR İZLER (işletme isteği,
   03.08.2026 — referans: tepsi menüsünün kendisi):
 
-      NO 1                                   610₺
-      150 gr Sucuk Köfte
-      Acı çilek reçeli, köz biber ve patlıcan salatası, stracciatella peyniri.
-      Yanında: Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.
+      NO 1                                   630₺
+      150 gr Smash Köfte
+      El yapımı burger sos, double cheddar peyniri, göbek marul ve kırmızı soğan.
+      Yanında: Karides cipsi, el yapımı karışık turşu ve shot turşu suyu.
 
   Üç karar buradan çıkıyor, üçü de bilinçli:
    1. BAŞLIK "NO 1" — sıfır dolgusuz, iki nokta yok. Ürünün adı bu. Daha önce
@@ -27,7 +27,7 @@ import MenuBasligi from '../components/MenuBasligi'
    3. "Yanında" satırı daha küçük ve soluk; basılı menüde de öyle.
 
   Adı GERÇEKTEN olan kategoriler (içecek, yancı, ekstra, tatlı) bu dizilime
-  girmez — onlar `izgara`/`bant` yerleşiminde kendi adlarıyla listelenir.
+  girmez — onlar `izgara` yerleşiminde kendi adlarıyla listelenir.
 
   GÖRSEL YOK — işletme isteğiyle menü tamamen görselsiz (bkz. tepsi menüsü:
   o da yazıyla çalışır). Satırın yükünü artık tek başına tipografi taşıyor;
@@ -43,10 +43,12 @@ import MenuBasligi from '../components/MenuBasligi'
   Zemin: --brand-kagit (#F7E4DD) — basılı tepsi menüsünün kağıt tonu. Site geneli
   koyu; menü sayfasının kağıda dönmesi o menüye bilinçli bir selam.
 
-  Veri kaynağı: işletmenin basılı tepsi menüsü, 23.06.2026 tarihli sürüm.
+  Veri kaynağı: işletmenin basılı tepsi menüsü, 23.11.2026 tarihli sürüm.
+  (Bu sürümde NO 6 iki gramajla satılıyor — tek fiyat yerine `fiyatlar`
+   dizisi kullanan tek kalem o; bkz. SatirListesi.)
 */
 
-const YANINDA_STD = 'Karpuz, kavun, jalapeño çıtırı ve shot turşu suyu.'
+const YANINDA_STD = 'Karides cipsi, el yapımı karışık turşu ve shot turşu suyu.'
 
 const MENU = [
   {
@@ -55,20 +57,23 @@ const MENU = [
     yerlesim: 'satir',
     /* `etiket` = satırın başlığı, `ana` = etin satırı, `aciklama` = malzemeler.
        `ana` ile `aciklama` ekranda AYNI stilde çıkar (bkz. dosya başındaki not);
-       veride ayrı durmalarının sebebi basılı menüdeki satır kırılımı. */
+       veride ayrı durmalarının sebebi basılı menüdeki satır kırılımı.
+
+       `fiyat` tek fiyat; `fiyatlar` gramaja göre birden çok fiyat (NO 6). */
     urunler: [
-      { etiket: 'NO 1',  fiyat: '610', ana: '150 gr Sucuk Köfte',    aciklama: 'Acı çilek reçeli, köz biber ve patlıcan salatası, stracciatella peyniri.', yaninda: YANINDA_STD, aci: true },
-      { etiket: 'NO 2',  fiyat: '690', ana: '150 gr Smash Köfte',    aciklama: 'El yapımı aioli sos, dana bacon, double cheddar peyniri ve karamelize soğan.', yaninda: YANINDA_STD },
-      { etiket: 'NO 3',  fiyat: '660', ana: '150 gr Smash Köfte',    aciklama: 'El yapımı trüf mayonez, çıtır soğan, kremalı mantar sos ve stracciatella peyniri.', yaninda: YANINDA_STD },
-      { etiket: 'NO 4',  fiyat: '650', ana: '150 gr Smash Köfte',    aciklama: 'Double cheddar peyniri, ballı jalapeño mayonez ve jalapeño çıtırı.', yaninda: YANINDA_STD, aci: true },
-      { etiket: 'NO 5',  fiyat: '890', ana: '130 gr Beef Sando',     aciklama: 'Café de Paris sos.', yaninda: 'Patates Kızartması' },
-      { etiket: 'NO 6',  fiyat: '810', ana: '130 gr Dana Bonfile',   aciklama: 'Demi-glace sos, chimichurri sos, mozzarella peyniri ve aioli sos.', yaninda: YANINDA_STD },
-      { etiket: 'NO 7',  fiyat: '810', ana: '130 gr Dana Bonfile',   aciklama: 'Peynir dip sos ve acı chili biberi.', yaninda: YANINDA_STD },
-      { etiket: 'NO 8',  fiyat: '550', ana: '150 gr Kızarmış Tavuk', aciklama: 'Sezar sos, Yedikule marulu, kırmızı marul ve stracciatella peyniri.', yaninda: YANINDA_STD, aci: true },
-      { etiket: 'NO 9',  fiyat: '550', ana: '150 gr Kızarmış Tavuk', aciklama: 'Mor coleslaw, sriracha mayonez ve Yedikule marulu.', yaninda: YANINDA_STD },
-      { etiket: 'NO 10', fiyat: '490', ana: '150 gr Falafel',        aciklama: 'Pancar mayonez, Yedikule marulu ve pekmezli mayonez.', yaninda: YANINDA_STD, rozet: 'vegetarian' },
+      { etiket: 'No #1.',  fiyat: '630', ana: '150 gr Smash Köfte',     aciklama: 'El yapımı burger sos, double cheddar peyniri, göbek marul ve kırmızı soğan.', yaninda: YANINDA_STD },
+      { etiket: 'No #2.',  fiyat: '710', ana: '150 gr Smash Köfte',     aciklama: 'El yapımı aioli sos, double cheddar peyniri, dana bacon ve karamelize soğan.', yaninda: YANINDA_STD },
+      { etiket: 'No #3.',  fiyat: '680', ana: '150 gr Smash Köfte',     aciklama: 'El yapımı trüf mayonez, kremalı mantar sos, stracciatella peyniri ve çıtır soğan.', yaninda: YANINDA_STD },
+      { etiket: 'No #4.',  fiyat: '670', ana: '150 gr Smash Köfte',     aciklama: 'Double cheddar peyniri, ballı jalapeño mayonez ve jalapeño çıtırı.', yaninda: YANINDA_STD },
+      { etiket: 'No #5.',  fiyat: '910', ana: '130 gr Beef Sando',      aciklama: 'Café de Paris sos.', yaninda: 'Patates Kızartması' },
+      { etiket: 'No #6.',  ana: 'Dana Bonfile',                         aciklama: 'El yapımı teriyaki sos ve avokado kreması.', yaninda: YANINDA_STD,
+        fiyatlar: [{ gramaj: '120 gr', fiyat: '810' }, { gramaj: '180 gr', fiyat: '990' }] },
+      { etiket: 'No #7.',  fiyat: '890', ana: '130 gr Dana Bonfile',    aciklama: 'Peynir dip sos, yeşil biber ve beyaz soğan.', yaninda: YANINDA_STD },
+      { etiket: 'No #8.',  fiyat: '850', ana: '120 gr Dana Tiftik',     aciklama: 'El yapımı ilikli et suyu ve mozzarella peyniri.', yaninda: YANINDA_STD, aci: true },
+      { etiket: 'No #9.',  fiyat: '580', ana: '150 gr Moğol İşi Tavuk', aciklama: 'Yedikule marul, el yapımı sweet chilli mayonez; aktif karbonlu ekmek ile.', yaninda: YANINDA_STD, aci: true },
+      { etiket: 'No #10.', fiyat: '560', ana: '150 gr Katsu Tavuk',     aciklama: 'El yapımı ranch sos ve yaban mersinli coleslaw.', yaninda: YANINDA_STD },
       /* KIDS MENÜ'nün numarası yok — başlık yuvasını kendi adı dolduruyor */
-      { etiket: 'KIDS MENÜ', fiyat: '490', ana: '100 gr Köfte', aciklama: 'Cheddar peyniri, pembe domates ve Yedikule marulu.', yaninda: 'Patates Kızartması' },
+      { etiket: 'KIDS MENÜ', fiyat: '510', ana: '100 gr Smash Köfte', aciklama: 'Cheddar peyniri, pembe domates ve Yedikule marul.', yaninda: 'Patates Kızartması' },
     ],
   },
   {
@@ -78,11 +83,11 @@ const MENU = [
     yerlesim: 'izgara',
     kolon: 2,
     urunler: [
-      { ana: 'Sade Patates Kızartması',            fiyat: '190' },
-      { ana: 'Trüf Parmesanlı Patates Kızartması', fiyat: '280' },
-      { ana: 'Türk işi Patates Kızartması',        fiyat: '275' },
-      { ana: 'Sebze Tempura',                      fiyat: '225' },
-      { ana: 'Corn Tempura', aciklama: 'Teriyaki ve Lime Mayonez ile', fiyat: '225' },
+      { ana: 'Sade Patates Kızartması',            fiyat: '225' },
+      { ana: 'Trüf Parmesanlı Patates Kızartması', fiyat: '295' },
+      { ana: 'Cheddar Soslu Patates Kızartması',   fiyat: '250' },
+      { ana: 'Corn Tempura',   aciklama: 'Teriyaki sos ve lime mayonez ile',   fiyat: '250' },
+      { ana: 'Mantar Tempura', aciklama: 'Ranch sos ve togarashi baharatı ile', fiyat: '250' },
     ],
   },
   {
@@ -92,24 +97,29 @@ const MENU = [
     yerlesim: 'izgara',
     kolon: 3,
     urunler: [
-      { ana: 'Özerhisar Ayran',  fiyat: '100' },
-      { ana: 'Fesleğenli Ayran', fiyat: '105' },
-      { ana: 'Coca-Cola',        fiyat: '100' },
-      { ana: 'Fanta',            fiyat: '100' },
-      { ana: 'Fuse Tea',         fiyat: '100' },
-      { ana: 'Tunç Gazozu',      fiyat: '100' },
-      { ana: 'Sprite',           fiyat: '100' },
-      { ana: 'Soda',             fiyat: '75' },
-      { ana: 'Su',               fiyat: '60' },
+      { ana: 'Özerhisar Ayran',  fiyat: '110' },
+      { ana: 'Fesleğenli Ayran', fiyat: '115' },
+      { ana: 'Coca-Cola',        fiyat: '110' },
+      { ana: 'Fanta',            fiyat: '110' },
+      { ana: 'Fuse Tea', aciklama: 'Şeftali, mango, limon', fiyat: '110' },
+      { ana: 'Tunç Gazozu',      fiyat: '110' },
+      { ana: 'Sprite',           fiyat: '110' },
+      { ana: 'Soda',             fiyat: '80'  },
+      { ana: 'Su',               fiyat: '60'  },
     ],
   },
   {
-    /* Tek ürün — basılı menüde de dev bir banttır, o hakkı burada da alıyor */
+    /* Basılı menüde tatlılar düz bir liste — üç kalem de aynı ağırlıkta.
+       (Eski sürümde tek ürünlük dev bir bant vardı; menü üç kaleme çıkınca
+        biri diğerlerinden büyük duruyordu, işletme isteğiyle kaldırıldı.) */
     id: 'tatli',
     baslik: 'TATLI',
-    yerlesim: 'bant',
+    yerlesim: 'izgara',
+    kolon: 3,
     urunler: [
-      { ana: 'TIRAMISU', altbilgi: ['ALKOLLÜ', 'ALKOLSÜZ'], fiyat: '450' },
+      { ana: 'Tiramisu',              aciklama: 'Alkollü / Alkolsüz', fiyat: '485' },
+      { ana: 'Creme Brulee Tiramisu', aciklama: 'Alkolsüz',           fiyat: '485' },
+      { ana: 'Tiramisu Box',                                          fiyat: '600' },
     ],
   },
   {
@@ -119,15 +129,17 @@ const MENU = [
     yerlesim: 'izgara',
     kolon: 3,
     urunler: [
-      { ana: 'Burger Köftesi',                   fiyat: '150' },
-      { ana: 'Cheddar Peyniri',                  fiyat: '35'  },
-      { ana: 'Dana Bacon',                       fiyat: '75'  },
-      { ana: 'El Yapımı Aioli Sos',              fiyat: '35'  },
-      { ana: 'El Yapımı Sriracha Sos',           fiyat: '35'  },
-      { ana: 'El Yapımı Trüflü Mayonez',         fiyat: '35'  },
-      { ana: 'El Yapımı Chili Confit Aioli Sos', fiyat: '35'  },
-      { ana: 'Dörtlü Sos Tabağı',                fiyat: '100' },
-      { ana: 'Peynir Dip Sos',                   fiyat: '50'  },
+      { ana: 'Burger Köftesi',                fiyat: '150' },
+      { ana: 'Cheddar Peyniri',               fiyat: '35'  },
+      { ana: 'Dana Bacon',                    fiyat: '75'  },
+      { ana: 'El Yapımı Aioli Sos',           fiyat: '35'  },
+      { ana: 'El Yapımı Sweet Chilli Mayonez', fiyat: '35' },
+      { ana: 'El Yapımı Trüflü Mayonez',      fiyat: '35'  },
+      { ana: 'El Yapımı Burger Sos',          fiyat: '35'  },
+      { ana: 'El Yapımı Ranch Sos',           fiyat: '35'  },
+      { ana: 'Dörtlü Sos Tabağı',             fiyat: '100' },
+      { ana: 'Peynir Dip Sos',                fiyat: '50'  },
+      { ana: 'Yaban Mersinli Coleslaw',       fiyat: '50'  },
     ],
   },
 ]
@@ -174,7 +186,16 @@ function SatirListesi({ urunler }) {
             <h3 className="mn-no" lang="en">{u.etiket}</h3>
             {u.aci && <AlevIkonu />}
             {u.rozet && <span className="mn-rozet">{u.rozet}</span>}
-            <div className="mn-fiyat">{u.fiyat}₺</div>
+            {/* Gramaja göre iki fiyat (NO 6) — tek fiyatlı kalemlerde `fiyat` */}
+            {u.fiyatlar ? (
+              <div className="mn-fiyat coklu">
+                {u.fiyatlar.map((f) => (
+                  <span key={f.gramaj}><i>{f.gramaj}</i>{f.fiyat}₺</span>
+                ))}
+              </div>
+            ) : (
+              <div className="mn-fiyat">{u.fiyat}₺</div>
+            )}
           </div>
 
           {/* Et ve malzemeler AYNI stilde iki satır — biri diğerinin başlığı değil */}
@@ -203,19 +224,6 @@ function IzgaraListesi({ urunler, kolon }) {
           </div>
         </article>
       ))}
-    </div>
-  )
-}
-
-/* ── Tek ürünlük bant — tatlı ─────────────────────────────────────────── */
-function UrunBandi({ urun }) {
-  return (
-    <div className="mn-bant">
-      <h3 className="mn-bant-ad" lang="en">{urun.ana}</h3>
-      <div className="mn-bant-alt">
-        {urun.altbilgi.map((s) => <span key={s}>{s}</span>)}
-      </div>
-      <div className="mn-bant-fiyat">{urun.fiyat}₺</div>
     </div>
   )
 }
@@ -333,6 +341,20 @@ export default function MenuSayfasi() {
           transition: color 240ms ease;
         }
 
+        /* Gramajlı ikili fiyat — gramaj etiketi gövde yazısında ve küçük,
+           fiyat display puntosunda kalıyor ki satırın çapası bozulmasın. */
+        .mn-fiyat.coklu{
+          display: flex; align-items: baseline;
+          gap: clamp(.6rem, 1.6vw, 1.1rem);
+          flex-wrap: wrap; justify-content: flex-end;
+        }
+        .mn-fiyat.coklu i{
+          font-family: 'ITC Avant Garde Gothic Pro', 'Poppins', sans-serif;
+          font-style: normal; font-weight: 600;
+          font-size: .46em; letter-spacing: .02em;
+          margin-right: .35em; opacity: .75;
+        }
+
         /* Et satırı ve malzeme satırı AYNI stilde — biri diğerinin başlığı
            değil, ikisi de içerik (bkz. dosya başındaki not). */
         .mn-icerik{ margin-top: .55rem; }
@@ -429,34 +451,6 @@ export default function MenuSayfasi() {
           .mn-hucre:hover .mn-aciklama{ color: rgb(var(--brand-kagit-rgb) / .8); }
         }
 
-        /* ── tek ürünlük bant (tatlı) ── */
-        .mn-bant{
-          position: relative;
-          display: flex; align-items: center;
-          gap: clamp(1rem, 3vw, 2.5rem);
-          background: var(--brand-bordo);
-          padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1.4rem, 4vw, 3rem);
-          overflow: hidden;
-        }
-        .mn-bant-ad{
-          font-family: 'Cy Grotesk Grand', 'Archivo Black', sans-serif;
-          font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: .85;
-          letter-spacing: -.02em; color: var(--brand-white); margin: 0;
-        }
-        .mn-bant-alt{
-          display: flex; flex-direction: column;
-          border-left: 2px solid rgb(var(--brand-kagit-rgb) / .5);
-          padding-left: clamp(.7rem, 1.6vw, 1.1rem);
-          font-family: 'ITC Avant Garde Gothic Pro', 'Poppins', sans-serif;
-          font-weight: 600; font-size: .72rem; letter-spacing: .1em;
-          color: rgb(var(--brand-kagit-rgb) / .9); line-height: 1.5;
-        }
-        .mn-bant-fiyat{
-          margin-left: auto;
-          font-family: 'Cy Grotesk Grand', 'Archivo Black', sans-serif;
-          font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--brand-white);
-        }
-
         /* ══ MOBİL ══
            Sandviç kaleminin dizilimi zaten dikey — dar ekranda bozulmuyor,
            yalnız punto ve boşluklar kısılıyor. */
@@ -473,9 +467,6 @@ export default function MenuSayfasi() {
           .mn-icerik{ margin-top: .45rem; }
 
           .mn-izgara{ grid-template-columns: 1fr; }
-
-          .mn-bant{ flex-wrap: wrap; row-gap: .8rem; }
-          .mn-bant-fiyat{ margin-left: 0; }
         }
 
         @media (prefers-reduced-motion: reduce){
@@ -497,9 +488,6 @@ export default function MenuSayfasi() {
           )}
           {kategori.yerlesim === 'izgara' && (
             <IzgaraListesi urunler={kategori.urunler} kolon={kategori.kolon} />
-          )}
-          {kategori.yerlesim === 'bant' && (
-            <UrunBandi urun={kategori.urunler[0]} />
           )}
         </div>
       </main>
