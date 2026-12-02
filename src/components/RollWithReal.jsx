@@ -8,9 +8,9 @@ import { Link } from 'react-router-dom'
 
   KATMAN SIRASI (kaynaktaki gibi, değiştirme):
     z1  zemin           → .real-deal (isolation: isolate ile kendi bağlamı)
-    z2  büyük görsel    → hey1.jpg
+    z2  büyük görsel    → hey1.webp
     z3  başlık          → üç satır, sırayla beliriyor
-    z4  küçük görsel    → hey2.jpg — büyük görselin ÖNÜNE biniyor
+    z4  küçük görsel    → hey2.webp — büyük görselin ÖNÜNE biniyor
     z5  story          → en üstte
 
   Kaynakta sahnenin üstünde ortalanmış bir "Discover the whole menu" butonu
@@ -268,6 +268,9 @@ export default function RollWithReal() {
           width: min(27vw, 424px);
           aspect-ratio: 1;
         }
+        /* 02.12.2026: hey2.webp kaynakta kare kırpıldı (kutu da kare), bu
+           yüzden object-position artık bir şeyi kırpmıyor — başka oranda bir
+           görsele geçilirse yeniden anlam kazanır diye duruyor. */
         .real-deal__detail img{ object-position: center 20%; }
 
         /* ── Story (z5) ──────────────────────────────────────────────── */
@@ -416,8 +419,8 @@ export default function RollWithReal() {
         {/* Büyük görsel — z2 */}
         <figure className="real-deal__hero" data-parallax="hero" ref={heroRef}>
           <img
-            src="/hey1.jpg"
-            alt="A chef wearing a Shoku cap and branded T-shirt"
+            src="/hey1.webp"
+            alt="Shoku mutfağında elde tutulan, üzeri mayonez ve taze soğanla süslenmiş çıtır lokma"
             width="1350"
             height="1688"
             loading="lazy"
@@ -428,10 +431,10 @@ export default function RollWithReal() {
         {/* Küçük görsel — z4, büyüğün önüne biniyor */}
         <figure className="real-deal__detail" data-parallax="detail" aria-hidden="true" ref={detailRef}>
           <img
-            src="/hey2.jpg"
+            src="/hey2.webp"
             alt=""
-            width="1350"
-            height="1688"
+            width="1125"
+            height="1125"
             loading="lazy"
             decoding="async"
           />

@@ -2,12 +2,15 @@ import useMedya from '../lib/useMedya'
 
 /*
   HERO — masaüstünde üst marka alanı ve alt fotoğraf ayrı katmanlardır.
-  Alt katmanda onaylanan /hero-final.jpg aynı ölçü ve konumda tutulur; görselin
-  yalnızca fotoğraf bölümü görünür. Üstte gerçek vektör logo beyaz zemindedir.
+  Alt katmanda /hero-karbon.webp durur; görselin yalnızca fotoğraf bölümü
+  görünür. Üstte gerçek vektör logo beyaz zemindedir.
 
-  Mobilde yatay kompozisyonun marka adını kırpmaması için gerçek vektör logo
-  ile özgün dikey /hero-tursu.jpg ayrı bir düzen olarak gösterilir.
-  CTA şimdilik yoktur.
+  Mobilde aynı görsel tam boy gösterilir — dikey çekim olduğu için kırpılmadan
+  oturuyor. CTA şimdilik yoktur.
+
+  01.12.2026 — iki düzen ayrı görsel kullanıyordu (/hero-final.jpg yatay,
+  /hero-tursu.jpg dikey). İşletme isteğiyle ikisi de tek dikey görsele geçti;
+  masaüstünde bandın hangi bölümü görüneceğini `object-position` ayarlıyor.
 
   10.08.2026 — iki düzen eskiden de DOM'da birlikte duruyordu, görünmeyeni
   CSS ile gizleniyordu. Gizli <img> de indirildiği için her ziyaretçi iki
@@ -38,7 +41,10 @@ export default function Hero() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: 50% 50%;
+          /* 50% değil 60%: görsel dikey, bant ise ekranın alt %54'ü. Ortadan
+             kesince bardağın dibi bandın üstünde yarım kalıyordu; 60'ta
+             kompozisyon sandviç–sos–lokma üçlüsüne oturuyor. */
+          object-position: 50% 60%;
           transform: translateY(var(--eh-final-y));
           clip-path: inset(46% 0 0 0);
         }
@@ -132,10 +138,10 @@ export default function Hero() {
               niteliği DOM'a hiç basmıyordu — LCP ipucu boşa gidiyordu. */}
           <img
             className="eh-final-desktop"
-            src="/hero-final.jpg"
-            alt="Siyah eldivenlerle tutulan pembe turşu suyu bardakları ve tepside shokupan sandviçler"
-            width="1672"
-            height="941"
+            src="/hero-karbon.webp"
+            alt="Aktif karbonlu ekmekle hazırlanan tavuklu sandviç, yanında ranch soslu kızarmış lokmalar ve Shoku bardağında içecek"
+            width="1366"
+            height="1707"
             fetchpriority="high"
             decoding="async"
           />
@@ -152,15 +158,12 @@ export default function Hero() {
           </div>
           <div className="eh-mobile-gecis" aria-hidden="true" />
           <div className="eh-mobile-foto-alan">
-            {/* Ölçüler görselin gerçek boyutu: 2160x2700 idi, optimizasyonda
-                1620x2026'ya indirildi. Yanlış değer layout'u kaydırmıyordu
-                (en-boy oranı aynı) ama artık doğrusu yazılı. */}
             <img
               className="eh-mobile-foto"
-              src="/hero-tursu.jpg"
-              alt="Siyah eldivenlerle tutulan pembe turşu suyu bardakları; tepside shokupan sandviç ve içecek"
-              width="1620"
-              height="2026"
+              src="/hero-karbon.webp"
+              alt="Aktif karbonlu ekmekle hazırlanan tavuklu sandviç, yanında ranch soslu kızarmış lokmalar ve Shoku bardağında içecek"
+              width="1366"
+              height="1707"
               fetchpriority="high"
               decoding="async"
             />

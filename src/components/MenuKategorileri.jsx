@@ -35,8 +35,9 @@ const KATEGORILER = [
   {
     isim: 'Sweets',
     href: '/menu#sweets',
-    sol:  { src: '/sweets1.jpg', egim:  7 },
-    sag:  { src: '/sweets2.jpg', egim: -5 },
+    /* 02.12.2026: işletmenin kendi tiramisu fotoğrafları (1080x1350, webp). */
+    sol:  { src: '/sweets1.webp', egim:  7 },
+    sag:  { src: '/sweets2.webp', egim: -5 },
   },
 ]
 
